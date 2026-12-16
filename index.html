@@ -857,20 +857,15 @@ const GYM_LIFT_B = [
   ["Cable rope triceps pushdown","triceps-pushdown",10,2.5,10,12,15,"kg stack"],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
-const RECOVERY_STRETCHES = [
-  ["Half-kneeling hip flexor stretch","2 × 30 sec/side · 2 min total","gym-rest-note"],
-  ["Doorway chest stretch","2 × 30 sec/side","gym-rest-note"],
-  ["Open-book upper-back rotation","2 × 8 reps/side","gym-rest-note"]
-];
-const EASY_GYM = [["Treadmill walk","30 min · 4.5 km/h · 1% incline","incline-main"],...RECOVERY_STRETCHES];
+const EASY_GYM = [["Treadmill walk","30 min · 4.5 km/h · 1% incline","incline-main"]];
 const WORKOUT = [
   {day:"Mon",title:"Strength A",type:"Gym · full body",gym:GYM_LIFT_A},
-  {day:"Tue",title:"Treadmill + stretches",type:"Gym · easy day",gym:EASY_GYM},
+  {day:"Tue",title:"Treadmill",type:"Gym · easy day",gym:EASY_GYM},
   {day:"Wed",title:"Strength B",type:"Gym · full body",gym:GYM_LIFT_B},
-  {day:"Thu",title:"Treadmill + stretches",type:"Gym · easy day",gym:EASY_GYM},
+  {day:"Thu",title:"Treadmill",type:"Gym · easy day",gym:EASY_GYM},
   {day:"Fri",title:"Strength A",type:"Gym · full body",gym:GYM_LIFT_A},
-  {day:"Sat",title:"Treadmill + stretches",type:"Gym · easy day",gym:[["Treadmill walk","35 min · 4.5 km/h · 2% incline","incline-main"],...RECOVERY_STRETCHES]},
-  {day:"Sun",title:"Light recovery",type:"Gym · keep it easy",gym:[["Treadmill walk","20 min · 4.0 km/h · 0% incline","incline-main"],...RECOVERY_STRETCHES]}
+  {day:"Sat",title:"Treadmill",type:"Gym · easy day",gym:[["Treadmill walk","35 min · 4.5 km/h · 2% incline","incline-main"]]},
+  {day:"Sun",title:"Treadmill",type:"Gym · easy day",gym:[["Treadmill walk","20 min · 4.0 km/h · 0% incline","incline-main"]]}
 ];
 const FEB15 = new Date(2027, 1, 15);
 const TRAINING_START = new Date(2026, 11, 16);
