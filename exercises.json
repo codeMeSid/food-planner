@@ -176,8 +176,8 @@
     "youtubeId": ""
   },
   "shoulder-press": {
-    "name": "Seated DB / machine shoulder press",
-    "youtubeId": ""
+    "name": "Standing dumbbell overhead press",
+    "moveKitUrl": "https://movekit.com/exercises/standing-dumbbell-overhead-press"
   },
   "cable-triceps-pushdown": {
     "name": "Cable triceps pushdown",
@@ -221,19 +221,19 @@
   },
   "lateral-raise": {
     "name": "Lateral raise",
-    "youtubeId": ""
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-lateral-raise"
   },
   "oh-triceps": {
     "name": "Overhead cable / DB triceps extension",
-    "youtubeId": ""
+    "moveKitUrl": "https://movekit.com/exercises/cable-overhead-straight-bar-extensions"
   },
   "hammer-curl": {
-    "name": "Hammer curl",
-    "youtubeId": ""
+    "name": "Single-arm dumbbell hammer curl",
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-standing-single-arm-hammer-curl"
   },
   "standing-calf-raise": {
     "name": "Standing calf raise",
-    "youtubeId": ""
+    "moveKitUrl": "https://movekit.com/exercises/standing-calf-raise-machine"
   },
   "triceps-pushdown": {
     "moveKitUrl": "https://movekit.com/exercises/cable-rope-pushdown",

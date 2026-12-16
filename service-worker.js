@@ -1,4 +1,4 @@
-const CACHE = "plate78-v46";
+const CACHE = "plate78-v47";
 const ASSETS = [
   "./",
   "./index.html",
