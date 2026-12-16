@@ -1,6 +1,6 @@
 # Plate 78
 
-A phone-friendly food and training plan for one person: day-by-day quick Indian meals, five lifting days (Tuesday through Saturday) plus Sunday and Monday rest days, prescribed weekly loads and reps, treadmill settings, and direct links to matching MoveKit exercise pages. Meal protein figures are estimates; check food and supplement labels.
+A phone-friendly food and training plan for one person: day-by-day quick Indian meals, five lifting days (Tuesday through Saturday) plus Sunday and Monday rest days, prescribed weekly loads and reps, treadmill settings, and direct MoveKit or YouTube exercise demos. Meal protein figures are estimates; check food and supplement labels.
 
 ## Run locally
 
@@ -10,7 +10,7 @@ From this folder, start any static HTTP server and open the served address. For 
 python3 -m http.server 8765
 ```
 
-The app uses relative paths and works from a GitHub Pages project URL. Exercise logs are stored on the current device. MoveKit pages need internet access.
+The app uses relative paths and works from a GitHub Pages project URL. Exercise logs are stored on the current device. MoveKit and YouTube demos need internet access.
 
 ## GitHub Pages
 

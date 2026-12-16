@@ -10,7 +10,7 @@ A concise, phone-first personal fitness plan for a 28-year-old, 6 ft, 95 kg user
 - Meals rotate dosa, eggs, chicken, sandwiches, paneer, dal, ready rotis, and fruit with measured portions; chicken and frozen vegetables appear selectively.
 - Five lifting days from Tuesday through Saturday, with Sunday and Monday off. Every gym day includes prescribed strength exercises; treadmill is only the warm-up and cool-down.
 - Per-exercise prescribed starting weights and week-by-week rep/load progression, with exact treadmill speed and incline.
-- Hydration and creatine notes; direct MoveKit exercise page links.
+- Hydration and creatine notes; direct MoveKit or YouTube exercise demos.
 
 ## Design principles
 

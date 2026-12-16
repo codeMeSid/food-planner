@@ -305,7 +305,7 @@
 
   .ex{
     display:grid;
-    grid-template-columns: 44px minmax(0, 1fr) auto;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
     align-items:center;
     gap: var(--space-3);
     padding: var(--space-3);
@@ -317,12 +317,12 @@
     line-height:1.35;
   }
   .ex-lead{
-    width:44px; height:44px;
+    width:72px; height:44px;
     display:grid; place-items:center;
     flex-shrink:0;
   }
   .ex-lead-gap{
-    width:44px; height:44px;
+    width:72px; height:44px;
   }
   .ex-body{ min-width:0; }
   .ex-name{
@@ -348,12 +348,12 @@
     visibility:hidden;
   }
   .ex-vid{
-    width:44px; height:44px; padding:0; margin:0;
+    min-width:72px; height:44px; padding:0 8px; margin:0;
     border:none; border-radius:12px; cursor:pointer;
     background: color-mix(in srgb, var(--terra) 16%, var(--sand));
     color: var(--terra-deep);
     text-decoration:none;
-    display:grid; place-items:center;
+    display:flex; align-items:center; justify-content:center; gap:5px;
     transition: background .15s var(--ease), color .15s var(--ease), transform .15s var(--ease);
   }
   .ex-vid:hover{
@@ -366,7 +366,8 @@
     transform:none;
   }
   .ex-vid:focus-visible{ outline: 2px solid var(--terra); outline-offset: 2px; }
-  .ex-vid svg{ width:18px; height:18px; display:block; margin-left:1px; }
+  .ex-vid svg{ width:16px; height:16px; display:block; flex-shrink:0; }
+  .ex-vid-label{ font-size:0.72rem; font-weight:700; }
   .ex.ex-sep{
     display:block;
     grid-template-columns: none;
@@ -836,60 +837,51 @@ const PLAN = {
 const MEAL_TYPES = ["Breakfast","Lunch","Snack","Dinner"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 
-const GYM_PUSH = [
+const GYM_UPPER_A = [
   ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
   ["Wall chest opener","2 × 30 sec/side","wall-chest-stretch"],
-  ["Dumbbell bench press","chest-press",7.5,2.5,8,10,12,"kg each",false,3],
+  ["Barbell bench press","barbell-bench",20,2.5,8,10,12,"kg total",false,3],
+  ["Seated cable row","seated-cable-row",20,2.5,8,10,12,"kg stack",false,3],
   ["Standing dumbbell overhead press","shoulder-press",5,1,8,10,12,"kg each"],
-  ["Dumbbell lateral raise","lateral-raise",3,1,10,12,15,"kg each"],
-  ["Cable rope triceps pushdown","triceps-pushdown",10,2.5,10,12,15,"kg stack",false,3],
+  ["Dumbbell curl","biceps-curl",4,1,10,12,15,"kg each",false,3],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
 const GYM_LOWER_A = [
   ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
   ["Half-kneeling hip flexor rock","2 × 8 reps/side","hip-flexor-rock"],
-  ["Machine leg press","leg-press",40,5,8,10,12,"kg stack"],
-  ["Dumbbell goblet squat","goblet-squat",8,2,8,10,12,"kg"],
-  ["Seated leg curl","seated-leg-curl",15,2.5,8,10,12,"kg stack"],
-  ["Standing calf raise machine","standing-calf-raise",15,2.5,10,12,15,"kg stack"],
+  ["Barbell back squat","barbell-squat",20,2.5,8,10,12,"kg total",false,3],
+  ["Seated leg curl","seated-leg-curl",15,2.5,8,10,12,"kg stack",false,3],
   ["Dead bug","dead-bug",0,0,8,10,12,"bodyweight",true],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
-const GYM_PULL = [
+const GYM_UPPER_B = [
   ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
   ["Open-book upper-back rotation","2 × 8 reps/side","open-book-rotation"],
-  ["Lat pulldown","lat-pulldown-wide",20,2.5,8,10,12,"kg stack"],
-  ["Seated cable row","seated-cable-row",20,2.5,8,10,12,"kg stack"],
-  ["Chest-supported dumbbell row","one-arm-db-row",7.5,2.5,8,10,12,"kg each"],
-  ["Dumbbell curl","biceps-curl",4,1,10,12,15,"kg each",false,3],
-  ["Single-arm dumbbell hammer curl","hammer-curl",4,1,10,12,15,"kg each",true],
+  ["Dumbbell bench press","chest-press",7.5,1,8,10,12,"kg each",false,3],
+  ["Lat pulldown","lat-pulldown-wide",20,2.5,8,10,12,"kg stack",false,3],
+  ["Cable rope triceps pushdown","triceps-pushdown",10,2.5,10,12,15,"kg stack",false,3],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
 const GYM_LOWER_B = [
   ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
-  ["Dumbbell goblet squat","goblet-squat",8,2,8,10,12,"kg"],
-  ["Glute bridge","glute-bridge",0,5,10,12,15,"bodyweight / plate"],
-  ["Seated leg curl","seated-leg-curl",15,2.5,8,10,12,"kg stack"],
-  ["Standing calf raise machine","standing-calf-raise",15,2.5,10,12,15,"kg stack"],
+  ["Barbell Romanian deadlift","barbell-rdl",20,2.5,8,10,12,"kg total",false,3],
+  ["Machine leg press","leg-press",40,5,8,10,12,"kg stack",false,3],
   ["Cable Pallof press","pallof-press",5,2.5,8,10,12,"kg stack",true],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
 const GYM_ARMS = [
   ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
-  ["Dumbbell bench press","chest-press",7.5,2.5,8,10,12,"kg each",false,3],
-  ["Dumbbell curl","biceps-curl",4,1,10,12,15,"kg each",false,3],
-  ["Cable rope triceps pushdown","triceps-pushdown",10,2.5,10,12,15,"kg stack",false,3],
-  ["Single-arm dumbbell hammer curl","hammer-curl",4,1,10,12,15,"kg each",true],
-  ["Cable overhead triceps extension","oh-triceps",5,2.5,10,12,15,"kg stack"],
+  ["Single-arm dumbbell hammer curl","hammer-curl",4,1,10,12,15,"kg each",true,3],
+  ["Cable overhead triceps extension","oh-triceps",5,2.5,10,12,15,"kg stack",false,3],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
 const WORKOUT = [
   {day:"Mon",title:"Rest",type:"Rest day",gym:[]},
-  {day:"Tue",title:"Push + triceps",type:"Chest · shoulders · triceps",gym:GYM_PUSH},
-  {day:"Wed",title:"Legs + core A",type:"Lower body · core",gym:GYM_LOWER_A},
-  {day:"Thu",title:"Pull + biceps",type:"Back · biceps",gym:GYM_PULL},
-  {day:"Fri",title:"Legs + core B",type:"Lower body · core",gym:GYM_LOWER_B},
-  {day:"Sat",title:"Arms + chest",type:"Biceps · triceps · chest",gym:GYM_ARMS},
+  {day:"Tue",title:"Upper A",type:"Chest · back · shoulders · biceps",gym:GYM_UPPER_A},
+  {day:"Wed",title:"Lower A",type:"Squat · hamstrings · core",gym:GYM_LOWER_A},
+  {day:"Thu",title:"Upper B",type:"Chest · back · triceps",gym:GYM_UPPER_B},
+  {day:"Fri",title:"Lower B",type:"Deadlift · legs · core",gym:GYM_LOWER_B},
+  {day:"Sat",title:"Arms",type:"Biceps · triceps",gym:GYM_ARMS},
   {day:"Sun",title:"Rest",type:"Rest day",gym:[]}
 ];
 const FEB15 = new Date(2027, 1, 15);
@@ -1030,7 +1022,8 @@ function exRow(e){
   const isLift=typeof e[2]==='number';
   const id=isLift?e[1]:e[2];
   const meta=id?EXERCISES[id]:null;
-  const url=meta?.moveKitUrl||'';
+  const url=meta?.moveKitUrl||meta?.youtubeUrl||'';
+  const source=meta?.moveKitUrl?'MoveKit':'YouTube';
   let prescription=e[1];
   if(isLift){
     const [, , baseKg, stepKg, reps1, reps2, reps3, unit, perSide, sets=2]=e;
@@ -1041,7 +1034,7 @@ function exRow(e){
     const loadText=unit==='bodyweight / plate'?(block===0?'bodyweight':`${load} kg plate`):unit==='bodyweight'?'bodyweight':`${load} ${unit}`;
     prescription=`${sets} × ${reps} reps${perSide?'/side':''} · ${loadText}`;
   }
-  const link=url?`<a class="ex-vid" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} animation in MoveKit" title="Open MoveKit animation">${VID_ICON}</a>`:`<span class="ex-lead-gap" aria-hidden="true"></span>`;
+  const link=url?`<a class="ex-vid" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} demo on ${source}" title="Open ${source} demo">${VID_ICON}<span class="ex-vid-label">Video</span></a>`:`<span class="ex-lead-gap" aria-hidden="true"></span>`;
   return `<div class="ex"><span class="ex-lead">${link}</span><span class="ex-body"><span class="ex-name">${name}</span></span><span class="sr">${prescription}</span></div>`;
 }
 function renderWkDaySwitch(){
@@ -1055,7 +1048,7 @@ function renderWorkout(){
   document.getElementById('wkDayType').textContent=w.type;
   const details=document.getElementById('wkDetails');
   if(!w.gym.length){details.innerHTML='';return;}
-  const instruction='Rest 90 sec between sets. Keep treadmill warm-up and cool-down at a pace where you can speak in full sentences. If you cannot finish the reps with controlled form, repeat the previous week’s load.';
+  const instruction='Keep treadmill at a pace where you can speak in full sentences. Rest 2 min after barbell lifts and 90 sec after other sets. Use each load only while reps stay controlled; ask gym staff to check your first barbell setup.';
   details.innerHTML=`<div class="ex-list">${w.gym.map(exRow).join('')}</div><p class="note">${instruction}</p>`;
 }
 

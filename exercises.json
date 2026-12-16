@@ -159,9 +159,17 @@
     "name": "Leg press (feet mid; stop short of back pain)",
     "moveKitUrl": "https://movekit.com/exercises/machine-leg-press"
   },
+  "barbell-squat": {
+    "name": "Barbell back squat",
+    "youtubeUrl": "https://www.youtube.com/watch?v=LmFitmO_ANw"
+  },
   "chest-press": {
     "name": "Machine chest press or DB bench",
     "moveKitUrl": "https://movekit.com/exercises/dumbbell-bench-press"
+  },
+  "barbell-bench": {
+    "name": "Barbell bench press",
+    "youtubeUrl": "https://www.youtube.com/watch?v=ev53hZTS8bs"
   },
   "lat-pulldown-wide": {
     "name": "Lat pulldown (wide, to upper chest)",
@@ -174,6 +182,10 @@
   "hip-thrust": {
     "name": "Hip thrust (bar or machine)",
     "youtubeId": ""
+  },
+  "barbell-rdl": {
+    "name": "Barbell Romanian deadlift",
+    "youtubeUrl": "https://www.youtube.com/watch?v=1srqEAPcUCc"
   },
   "shoulder-press": {
     "name": "Standing dumbbell overhead press",
