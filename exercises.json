@@ -1,26 +1,26 @@
 {
   "incline-warm-up": {
-    "name": "Warm-up — 5 min · incline 3% · 4.5 km/h",
+    "name": "Warm-up \u2014 5 min \u00b7 incline 3% \u00b7 4.5 km/h",
     "youtubeId": "",
     "skipVideo": true
   },
   "incline-main": {
-    "name": "Fat-burn — 20 min · incline 12% · 4.8 km/h",
+    "name": "Fat-burn \u2014 20 min \u00b7 incline 12% \u00b7 4.8 km/h",
     "youtubeId": "",
     "skipVideo": true
   },
   "incline-cooldown": {
-    "name": "Cool-down — 5 min · incline 2% · 4.0 km/h",
+    "name": "Cool-down \u2014 5 min \u00b7 incline 2% \u00b7 4.0 km/h",
     "youtubeId": "",
     "skipVideo": true
   },
   "gym-rest-note": {
-    "name": "No gym lifts today — morning incline is on Home",
+    "name": "No strength session scheduled today",
     "youtubeId": "",
     "skipVideo": true
   },
   "easy-cooldown": {
-    "name": "Easy cool-down walk (flat or incline 3%) — optional",
+    "name": "Easy cool-down walk (flat or incline 3%) \u2014 optional",
     "youtubeId": "",
     "skipVideo": true
   },
@@ -30,7 +30,8 @@
   },
   "dead-bug": {
     "name": "Dead bug",
-    "youtubeId": ""
+    "youtubeId": "",
+    "animationType": "deadbug"
   },
   "bird-dog": {
     "name": "Bird dog",
@@ -38,7 +39,7 @@
   },
   "glute-bridge": {
     "name": "Glute bridge",
-    "youtubeId": ""
+    "moveKitUrl": "https://movekit.com/exercises/glute-bridge"
   },
   "bicycle-crunch": {
     "name": "Bicycle crunch (stop if lumbar pain)",
@@ -57,7 +58,7 @@
     "youtubeId": ""
   },
   "scapular-pull": {
-    "name": "Scapular pull (hang, shrug shoulders down — arms stay straight)",
+    "name": "Scapular pull (hang, shrug shoulders down \u2014 arms stay straight)",
     "youtubeId": ""
   },
   "band-pull-apart": {
@@ -74,7 +75,8 @@
   },
   "band-row": {
     "name": "Band seated or standing row",
-    "youtubeId": ""
+    "youtubeId": "",
+    "animationType": "row"
   },
   "band-chest-press": {
     "name": "Band chest press or push-up",
@@ -94,11 +96,13 @@
   },
   "band-squat": {
     "name": "Band squat (band under feet, handles at shoulders)",
-    "youtubeId": ""
+    "youtubeId": "",
+    "animationType": "squat"
   },
   "push-up-or-band-chest": {
     "name": "Push-up or band chest press (knees OK)",
-    "youtubeId": ""
+    "youtubeId": "",
+    "animationType": "pushup"
   },
   "inverted-row-short": {
     "name": "Inverted row (under bar/table)",
@@ -154,19 +158,19 @@
   },
   "leg-press": {
     "name": "Leg press (feet mid; stop short of back pain)",
-    "youtubeId": ""
+    "moveKitUrl": "https://movekit.com/exercises/machine-leg-press"
   },
   "chest-press": {
     "name": "Machine chest press or DB bench",
-    "youtubeId": ""
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-bench-press"
   },
   "lat-pulldown-wide": {
     "name": "Lat pulldown (wide, to upper chest)",
-    "youtubeId": ""
+    "moveKitUrl": "https://movekit.com/exercises/lat-pulldown"
   },
   "seated-cable-row": {
-    "name": "Seated cable row or chest-supported row",
-    "youtubeId": ""
+    "name": "Seated cable row",
+    "moveKitUrl": "https://movekit.com/exercises/machine-seated-cable-row"
   },
   "hip-thrust": {
     "name": "Hip thrust (bar or machine)",
@@ -181,8 +185,8 @@
     "youtubeId": ""
   },
   "biceps-curl": {
-    "name": "DB / cable biceps curl",
-    "youtubeId": ""
+    "name": "Dumbbell curl",
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-curl"
   },
   "pallof-press": {
     "name": "Pallof press",
@@ -193,20 +197,20 @@
     "youtubeId": ""
   },
   "seated-leg-curl": {
-    "name": "Seated leg curl",
-    "youtubeId": ""
+    "name": "Lying leg curl",
+    "moveKitUrl": "https://movekit.com/exercises/seated-leg-curl"
   },
   "goblet-squat": {
-    "name": "Goblet squat or smith squat (light)",
-    "youtubeId": ""
+    "name": "Kettlebell goblet squat",
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-goblet-squat"
   },
   "lat-pulldown-close": {
     "name": "Lat pulldown (close / neutral grip)",
     "youtubeId": ""
   },
   "one-arm-db-row": {
-    "name": "One-arm DB row (chest on incline if possible)",
-    "youtubeId": ""
+    "name": "Chest-supported dumbbell row",
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-incline-row"
   },
   "incline-press": {
     "name": "Incline machine / DB press",
@@ -231,5 +235,9 @@
   "standing-calf-raise": {
     "name": "Standing calf raise",
     "youtubeId": ""
+  },
+  "triceps-pushdown": {
+    "moveKitUrl": "https://movekit.com/exercises/cable-rope-pushdown",
+    "name": "Cable rope pushdown"
   }
 }
