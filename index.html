@@ -323,15 +323,8 @@
   }
   .ex-lead-gap{
     width:44px; height:44px;
-    border-radius:12px;
-    background: color-mix(in srgb, var(--line) 35%, transparent);
   }
   .ex-body{ min-width:0; }
-  .lift-log{ display:grid; grid-template-columns:1fr 1fr auto; gap:6px; margin-top:8px; align-items:end; }
-  .lift-log label{ display:grid; gap:3px; color:var(--muted); font-size:11px; }
-  .lift-log input{ width:100%; min-width:0; min-height:36px; border:1px solid var(--line); border-radius:8px; background:var(--bg-card); color:var(--ink); padding:5px 7px; font:inherit; font-size:13px; }
-  .lift-log button{ min-height:36px; border:0; border-radius:8px; background:var(--terra); color:var(--on-terra); padding:6px 10px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
-  .log-hint{ grid-column:1/-1; color:var(--muted); font-size:11px; }
   .ex-name{
     display:block;
     font-weight:600;
@@ -724,10 +717,6 @@
       <p class="note" id="wkDayType"></p>
       <div id="wkDetails"></div>
     </div>
-    <div class="card">
-      <h2>Build strength + arms</h2>
-      <p class="note">Week 1: find a load you can lift for 8 reps with 2–3 reps left. Add reps over the next weeks up to 12. After both sets reach 12 reps in two workouts, add the smallest weight step and return to 8. The app saves your log here and suggests your next load. Biceps and triceps get direct work on all 3 lifting days. Overall fat loss reduces belly fat; ab exercises cannot target belly fat alone.</p>
-    </div>
   </section>
 
 </main>
@@ -757,19 +746,6 @@
 </dialog>
 
 <script>
-/* ---------- Safe storage (works in sandboxed previews AND on GitHub Pages) ---------- */
-const memoryStore = {};
-const safeStorage = {
-  get(key){
-    try{ const v = localStorage.getItem(key); if(v !== null) return v; }catch(e){}
-    return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
-  },
-  set(key, val){
-    memoryStore[key] = val;
-    try{ localStorage.setItem(key, val); }catch(e){ /* falls back to memory only */ }
-  }
-};
-
 /* ---------- Data ---------- */
 /**
  * Macro ledger — raw weights only. First regex match wins.
@@ -860,39 +836,44 @@ const MEAL_TYPES = ["Breakfast","Lunch","Snack","Dinner"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 
 const GYM_LIFT_A = [
-  ["Treadmill warm-up","5 min · easy pace","incline-warm-up"],
-  ["Machine leg press","2 × 8–12","leg-press","lower"],
-  ["Dumbbell bench press","2 × 8–12","chest-press","upper"],
-  ["Lat pulldown","2 × 8–12","lat-pulldown-wide","upper"],
-  ["Seated cable row","2 × 8–12","seated-cable-row","upper"],
-  ["Seated leg curl","2 × 10–15","seated-leg-curl","lower"],
-  ["Dumbbell curl","2 × 10–15","biceps-curl","upper"],
-  ["Cable rope triceps pushdown","2 × 10–15","triceps-pushdown","upper"],
-  ["Easy treadmill cool-down","10 min","incline-cooldown"]
+  ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
+  ["Machine leg press","leg-press",40,5,8,10,12,"kg stack"],
+  ["Dumbbell bench press","chest-press",7.5,2.5,8,10,12,"kg each"],
+  ["Lat pulldown","lat-pulldown-wide",20,2.5,8,10,12,"kg stack"],
+  ["Seated cable row","seated-cable-row",20,2.5,8,10,12,"kg stack"],
+  ["Seated leg curl","seated-leg-curl",15,2.5,8,10,12,"kg stack"],
+  ["Dumbbell curl","biceps-curl",4,1,10,12,15,"kg each"],
+  ["Cable rope triceps pushdown","triceps-pushdown",10,2.5,10,12,15,"kg stack"],
+  ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
 const GYM_LIFT_B = [
-  ["Treadmill warm-up","5 min · easy pace","incline-warm-up"],
-  ["Dumbbell goblet squat","2 × 8–12","goblet-squat","lower"],
-  ["Dumbbell bench press","2 × 8–12","chest-press","upper"],
-  ["Lat pulldown","2 × 8–12","lat-pulldown-wide","upper"],
-  ["Chest-supported dumbbell row","2 × 8–12","one-arm-db-row","upper"],
-  ["Glute bridge","2 × 10–15","glute-bridge","lower"],
-  ["Dumbbell curl","2 × 10–15","biceps-curl","upper"],
-  ["Cable rope triceps pushdown","2 × 10–15","triceps-pushdown","upper"],
-  ["Easy treadmill cool-down","10 min","incline-cooldown"]
+  ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
+  ["Dumbbell goblet squat","goblet-squat",8,2,8,10,12,"kg"],
+  ["Dumbbell bench press","chest-press",7.5,2.5,8,10,12,"kg each"],
+  ["Lat pulldown","lat-pulldown-wide",20,2.5,8,10,12,"kg stack"],
+  ["Chest-supported dumbbell row","one-arm-db-row",7.5,2.5,8,10,12,"kg each"],
+  ["Glute bridge","glute-bridge",0,5,10,12,15,"bodyweight / plate"],
+  ["Dumbbell curl","biceps-curl",4,1,10,12,15,"kg each"],
+  ["Cable rope triceps pushdown","triceps-pushdown",10,2.5,10,12,15,"kg stack"],
+  ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
-const EASY_GYM = [["Treadmill walk","25–35 min · easy conversational pace","incline-main"],["Mobility: hips, chest, upper back","8 min","gym-rest-note"]];
+const RECOVERY_STRETCHES = [
+  ["Half-kneeling hip flexor stretch","2 × 30 sec/side · 2 min total","gym-rest-note"],
+  ["Doorway chest stretch","2 × 30 sec/side","gym-rest-note"],
+  ["Open-book upper-back rotation","2 × 8 reps/side","gym-rest-note"]
+];
+const EASY_GYM = [["Treadmill walk","30 min · 4.5 km/h · 1% incline","incline-main"],...RECOVERY_STRETCHES];
 const WORKOUT = [
   {day:"Mon",title:"Strength A",type:"Gym · full body",gym:GYM_LIFT_A},
-  {day:"Tue",title:"Easy cardio + mobility",type:"Gym · recovery day",gym:EASY_GYM},
+  {day:"Tue",title:"Treadmill + stretches",type:"Gym · easy day",gym:EASY_GYM},
   {day:"Wed",title:"Strength B",type:"Gym · full body",gym:GYM_LIFT_B},
-  {day:"Thu",title:"Easy cardio + mobility",type:"Gym · recovery day",gym:EASY_GYM},
+  {day:"Thu",title:"Treadmill + stretches",type:"Gym · easy day",gym:EASY_GYM},
   {day:"Fri",title:"Strength A",type:"Gym · full body",gym:GYM_LIFT_A},
-  {day:"Sat",title:"Zone 2 + mobility",type:"Gym · recovery day",gym:[["Treadmill walk or bike","35 min · easy conversational pace","incline-main"],["Mobility: hips, chest, upper back","8 min","gym-rest-note"]]},
-  {day:"Sun",title:"Light recovery",type:"Gym · keep it easy",gym:[["Walk or bike","20 min · easy pace","incline-main"],["Gentle stretching","8 min","gym-rest-note"]]}
+  {day:"Sat",title:"Treadmill + stretches",type:"Gym · easy day",gym:[["Treadmill walk","35 min · 4.5 km/h · 2% incline","incline-main"],...RECOVERY_STRETCHES]},
+  {day:"Sun",title:"Light recovery",type:"Gym · keep it easy",gym:[["Treadmill walk","20 min · 4.0 km/h · 0% incline","incline-main"],...RECOVERY_STRETCHES]}
 ];
 const FEB15 = new Date(2027, 1, 15);
-const LOG_KEY = "plate78_workout_log";
+const TRAINING_START = new Date(2026, 11, 16);
 
 /* ---------- Tabs ---------- */
 document.querySelectorAll('.tabbar .tab').forEach(btn=>{
@@ -1019,23 +1000,29 @@ function defaultWkDay(){return weekdayKey();}
 let activeWkDay=defaultWkDay();
 let EXERCISES={};
 function loadExercises(){return fetch('./exercises.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('exercises.json');return r.json();}).then(d=>EXERCISES=d||{}).catch(()=>EXERCISES={});}
-function readLiftLog(){try{return JSON.parse(safeStorage.get(LOG_KEY)||'{}');}catch(e){return {};}}
+function progressionWeek(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const weeks=Math.floor((today-TRAINING_START)/(7*86400000))+1;
+  return Math.max(1,Math.min(9,weeks));
+}
 function exRow(e){
-  const [name,sets,id,group]=e;
+  const [name]=e;
+  const isLift=typeof e[2]==='number';
+  const id=isLift?e[1]:e[2];
   const meta=id?EXERCISES[id]:null;
   const url=meta?.moveKitUrl||'';
-  const records=readLiftLog()[id]||[];
-  const last=records.at(-1);
-  const range=(sets.match(/(\d+)–(\d+)/)||sets.match(/(\d+)-(\d+)/));
-  const maxRep=range?Number(range[2]):12;
-  const twoTop=records.length>=2&&records.slice(-2).every(x=>x.reps.length>=2&&x.reps.every(v=>v>=maxRep));
-  const step=id==='leg-press'?5:group==='lower'?2.5:1;
-  const suggested=last?Number((last.load+(twoTop?step:0)).toFixed(1)):'';
-  const repValue=last?(twoTop?'8, 8':last.reps.join(', ')):'';
+  let prescription=e[1];
+  if(isLift){
+    const [, , baseKg, stepKg, reps1, reps2, reps3, unit]=e;
+    const week=progressionWeek();
+    const block=Math.floor((week-1)/3);
+    const reps=[reps1,reps2,reps3][(week-1)%3];
+    const load=Number((baseKg+stepKg*block).toFixed(1));
+    const loadText=unit==='bodyweight / plate'?(block===0?'bodyweight':`${load} kg plate`):`${load} ${unit}`;
+    prescription=`2 × ${reps} reps · ${loadText}`;
+  }
   const link=url?`<a class="ex-vid" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} animation in MoveKit" title="Open MoveKit animation">${VID_ICON}</a>`:`<span class="ex-lead-gap" aria-hidden="true"></span>`;
-  const loadLabel=/dumbbell/i.test(name)?'Load kg each dumbbell':'Load kg';
-  const log=group?`<div class="lift-log"><label>${loadLabel} <input type="number" min="0" step="0.5" inputmode="decimal" data-load="${id}" value="${suggested}" placeholder="Start light"></label><label>Reps, set 1 &amp; 2 <input type="text" inputmode="numeric" data-reps="${id}" placeholder="8, 8" value="${repValue}"></label><button type="button" data-save="${id}">Save</button><span class="log-hint">${last?`Next: ${suggested} kg`:'Choose a load for 8 reps with 2–3 reps left.'}</span></div>`:'';
-  return `<div class="ex"><span class="ex-lead">${link}</span><span class="ex-body"><span class="ex-name">${name}</span>${log}</span><span class="sr">${sets}</span></div>`;
+  return `<div class="ex"><span class="ex-lead">${link}</span><span class="ex-body"><span class="ex-name">${name}</span></span><span class="sr">${prescription}</span></div>`;
 }
 function renderWkDaySwitch(){
   const el=document.getElementById('wkDaySwitch');el.innerHTML='';
@@ -1044,17 +1031,13 @@ function renderWkDaySwitch(){
 function renderWorkout(){
   renderWkDaySwitch();
   const w=WORKOUT.find(x=>x.day===activeWkDay)||WORKOUT[0];
-  document.getElementById('wkDayTitle').textContent=`${WK_DAY_LABEL[w.day]} · ${w.title}`;
+  document.getElementById('wkDayTitle').textContent=`${WK_DAY_LABEL[w.day]} · Week ${progressionWeek()} · ${w.title}`;
   document.getElementById('wkDayType').textContent=w.type;
   const details=document.getElementById('wkDetails');
-  details.innerHTML=`<div class="ex-list">${w.gym.map(exRow).join('')}</div><p class="note">Strength days: rest 1–2 min between sets; keep 2–3 reps in reserve. Stop if form breaks.</p>`;
-  details.querySelectorAll('[data-save]').forEach(btn=>btn.addEventListener('click',()=>{
-    const id=btn.dataset.save;
-    const load=Number(details.querySelector(`[data-load="${id}"]`).value);
-    const reps=details.querySelector(`[data-reps="${id}"]`).value.split(',').map(x=>Number(x.trim())).filter(Number.isFinite);
-    if(!(load>0)||reps.length!==2||reps.some(x=>x<1||x>30)){alert('Enter the load and two set rep counts.');return;}
-    const log=readLiftLog();log[id]=[...(log[id]||[]),{load,reps,date:new Date().toISOString()}].slice(-8);safeStorage.set(LOG_KEY,JSON.stringify(log));renderWorkout();
-  }));
+  const instruction=w.title.includes('Strength')
+    ? 'Rest 90 sec between sets. If you cannot finish the reps with controlled form, repeat the previous week’s load.'
+    : 'Keep the walk easy enough to speak in full sentences.';
+  details.innerHTML=`<div class="ex-list">${w.gym.map(exRow).join('')}</div><p class="note">${instruction}</p>`;
 }
 
 /* ---------- Countdown ---------- */

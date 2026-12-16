@@ -9,7 +9,7 @@ A concise, phone-first personal fitness plan for a 28-year-old, 6 ft, 95 kg user
 - Day-specific breakfast, lunch, snack, and dinner with quick, simple preparation steps.
 - Meals favor dosa, eggs, grilled chicken, sandwiches, paneer, dal, ready rotis, frozen mixed vegetables, and a short fruit list.
 - A gym plan for every day: three progressive full-body strength days with direct biceps and triceps work, plus four easy cardio and mobility days.
-- Per-exercise load and reps logging with saved next-session load suggestions.
+- Per-exercise prescribed starting weights and week-by-week rep/load progression, with exact treadmill speed and incline.
 - Hydration and creatine notes; direct MoveKit exercise page links.
 
 ## Design principles
@@ -17,4 +17,4 @@ A concise, phone-first personal fitness plan for a 28-year-old, 6 ft, 95 kg user
 - Keep only information that helps the user cook, train, hydrate, or track progress.
 - Warm sand and clay colors, restrained terracotta accent, readable contrast, no gym-dashboard clichés.
 - Accessible tap targets, visible focus, reduced-motion support, keyboard-operable dialogs.
-- Static PWA, relative asset paths, no account or backend. Workout logs stay on the device.
+- Static PWA, relative asset paths, no account or backend.

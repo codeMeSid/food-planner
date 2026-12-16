@@ -1,6 +1,6 @@
 # Plate 78
 
-A phone-friendly food and training plan for one person: day-by-day quick Indian meals, seven gym sessions (three strength days, four easy recovery days), saved lift logs, and direct links to matching MoveKit exercise pages. Meal protein figures are estimates; check food and supplement labels.
+A phone-friendly food and training plan for one person: day-by-day quick Indian meals, seven gym sessions (three strength days, four easy recovery days), prescribed weekly loads and reps, treadmill settings, and direct links to matching MoveKit exercise pages. Meal protein figures are estimates; check food and supplement labels.
 
 ## Run locally
 
@@ -18,4 +18,4 @@ The repository root contains the site and `.nojekyll`. In **Settings → Pages**
 
 ## Plan details
 
-Edit `RECIPES`, `PLAN`, and `WORKOUT` in `index.html`. Update exercise links in `exercises.json`. The strength progression starts with a user-calibrated load, then adds reps before suggesting the smallest load increase after two workouts at the top of the rep range. Logs stay local to the browser.
+Edit `RECIPES`, `PLAN`, and `WORKOUT` in `index.html`. Update exercise links in `exercises.json`. Starter loads are listed in the gym plan and increase every three-week block; repeat a week if the listed reps cannot be completed with controlled form.
