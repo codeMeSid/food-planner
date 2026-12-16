@@ -30,8 +30,7 @@
   },
   "dead-bug": {
     "name": "Dead bug",
-    "youtubeId": "",
-    "animationType": "deadbug"
+    "moveKitUrl": "https://movekit.com/exercises/dead-bug"
   },
   "bird-dog": {
     "name": "Bird dog",
@@ -190,7 +189,7 @@
   },
   "pallof-press": {
     "name": "Pallof press",
-    "youtubeId": ""
+    "moveKitUrl": "https://movekit.com/exercises/pallof-press"
   },
   "smith-inverted-row": {
     "name": "Optional: inverted row on smith (low bar) if home row skipped",
@@ -239,5 +238,17 @@
   "triceps-pushdown": {
     "moveKitUrl": "https://movekit.com/exercises/cable-rope-pushdown",
     "name": "Cable rope pushdown"
+  },
+  "hip-flexor-rock": {
+    "name": "Half-kneeling hip flexor rock",
+    "moveKitUrl": "https://movekit.com/exercises/half-kneeling-hip-flexor-rock"
+  },
+  "wall-chest-stretch": {
+    "name": "Standing wall chest opener",
+    "moveKitUrl": "https://movekit.com/exercises/standing-wall-shoulder-opening-stretch"
+  },
+  "open-book-rotation": {
+    "name": "Open book rotation",
+    "moveKitUrl": "https://movekit.com/exercises/open-book-rotation"
   }
 }

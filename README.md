@@ -1,6 +1,6 @@
 # Plate 78
 
-A phone-friendly food and training plan for one person: day-by-day quick Indian meals, seven gym sessions (three strength days, four easy recovery days), prescribed weekly loads and reps, treadmill settings, and direct links to matching MoveKit exercise pages. Meal protein figures are estimates; check food and supplement labels.
+A phone-friendly food and training plan for one person: day-by-day quick Indian meals, five gym days (three strength days, two treadmill and stretch days) plus two rest days, prescribed weekly loads and reps, treadmill settings, and direct links to matching MoveKit exercise pages. Meal protein figures are estimates; check food and supplement labels.
 
 ## Run locally
 

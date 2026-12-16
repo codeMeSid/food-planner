@@ -12,7 +12,7 @@ Plate 78 is a static, installable PWA hosted from the repository root on GitHub 
 ## Editing
 
 - Edit `RECIPES` and `PLAN` for meals. Keep servings quick and practical with the user's preferred foods and available vegetables.
-- Edit `WORKOUT`/`GYM_LIFT_A`/`GYM_LIFT_B` for training. Keep three full-body strength days and easy gym recovery days. Include direct arm work and measured progression.
+- Edit `WORKOUT`/`GYM_LIFT_A`/`GYM_LIFT_B` for training. Schedule five gym days: three full-body strength days, two treadmill-plus-stretch days, Saturday and Sunday rest. Include direct arm and core work with measured progression.
 - For clickable exercise demonstrations, use the matching `moveKitUrl` in `exercises.json`; links open the MoveKit page in a new tab.
 - Workout rows display the current week’s exact reps, load, treadmill speed, and incline. Progression starts from conservative novice estimates.
 - Fruit guidance is shown with the selected day's meals. There is no grocery checklist section.

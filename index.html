@@ -694,7 +694,7 @@
   <div class="goal-strip">
     <div class="pill">To Feb 15 <b id="daysLeft">-</b> days</div>
     <div class="pill">Protein target <b>130</b> g/day</div>
-    <div class="pill">Gym <b>7</b> days/week</div>
+    <div class="pill">Gym <b>5</b> days/week</div>
   </div>
 </header>
 
@@ -812,10 +812,7 @@ function fmtKcal(n){ return Math.round(n).toLocaleString("en-IN"); }
 function fmtProt(n){ return Math.round(n); }
 
 const RECIPES = {
-  B1:{type:"Breakfast",name:"Dosa + eggs · 12 min",protein:26,ing:["2 ready dosa batter dosa","3 eggs","Tomato or onion (optional)"],steps:["Make 2 dosa in a non-stick pan.","Scramble 3 eggs with a little onion or tomato; serve alongside.","Use minimal oil. Frozen veg can be added to the eggs."]},
-  B2:{type:"Breakfast",name:"Egg sandwich · 10 min",protein:25,ing:["3 eggs","2 slices whole-wheat bread","Tomato or onion (optional)"],steps:["Scramble or fry 3 eggs with salt and pepper.","Put in toasted bread with tomato or onion.","Add a spoon of curd if you like it softer."]},
-  B3:{type:"Breakfast",name:"Whey banana shake + eggs · 5 min",protein:37,ing:["Whey protein 30 g","1 banana","2 boiled eggs","Water or milk"],steps:["Shake one scoop of whey with water or milk and a banana.","Eat 2 boiled eggs on the side."]},
-  B4:{type:"Breakfast",name:"Paneer dosa · 12 min",protein:28,ing:["2 ready dosa batter dosa","Paneer 100 g","Frozen vegetables 100 g"],steps:["Microwave frozen vegetables for 2–3 minutes.","Crumble paneer into the veg and heat in a pan for 3 minutes.","Serve inside 2 ready-batter dosa."]},
+  B1:{type:"Breakfast",name:"Muesli or granola + milk + eggs · 5 min",protein:26,ing:["Muesli or granola 50 g","Milk 250 ml","2 boiled eggs"],steps:["Pour 50 g muesli or granola into a bowl and add 250 ml milk.","Eat 2 boiled eggs alongside. Boil eggs ahead and refrigerate for quick breakfasts.","Choose plain or lower-sugar granola; check the milk and cereal labels for protein."]},
   L1:{type:"Lunch",name:"Grilled chicken sandwich · 15 min",protein:42,ing:["Chicken breast 160 g","2 slices whole-wheat bread","Frozen vegetables 100 g","Curd 1 tbsp"],steps:["Use a thin chicken fillet. Season with salt, pepper and a little curd; pan-grill until the centre reaches 74°C.","Toast bread; add sliced chicken.","Microwave frozen vegetables for 3–4 minutes as a side.","Cook extra chicken for tomorrow’s meal if convenient."]},
   L2:{type:"Lunch",name:"Chicken + rice bowl · 15 min",protein:47,ing:["Chicken breast 180 g","Cooked rice 150 g","Frozen vegetables 150 g","Onion or tomato (optional)"],steps:["Use a thin fillet. Pan-grill seasoned chicken until the centre reaches 74°C.","Microwave cooked rice and frozen vegetables.","Serve together with a little curd or tomato-onion topping."]},
   L3:{type:"Lunch",name:"Paneer, dal + ready roti · 10 min",protein:42,ing:["Paneer 150 g","Ready dal 150 g","2 ready rotis","Frozen vegetables 100 g"],steps:["Heat paneer cubes with frozen vegetables in a non-stick pan for 5 minutes.","Microwave ready dal and rotis.","Serve together. No dough or roti making needed."]},
@@ -828,9 +825,9 @@ const RECIPES = {
 };
 
 const PLAN = {
-  Mon:["B1","L1","S1","D1"], Tue:["B2","L2","S2","D2"],
-  Wed:["B3","L1","S3","D1"], Thu:["B1","L3","S1","D3"],
-  Fri:["B2","L2","S2","D1"], Sat:["B4","L1","S3","D2"], Sun:["B1","L3","S1","D3"]
+  Mon:["B1","L1","S1","D1"], Tue:["B1","L2","S2","D2"],
+  Wed:["B1","L1","S2","D1"], Thu:["B1","L3","S1","D3"],
+  Fri:["B1","L2","S2","D1"], Sat:["B1","L1","S3","D2"], Sun:["B1","L3","S1","D3"]
 };
 const MEAL_TYPES = ["Breakfast","Lunch","Snack","Dinner"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
@@ -844,6 +841,7 @@ const GYM_LIFT_A = [
   ["Seated leg curl","seated-leg-curl",15,2.5,8,10,12,"kg stack"],
   ["Dumbbell curl","biceps-curl",4,1,10,12,15,"kg each"],
   ["Cable rope triceps pushdown","triceps-pushdown",10,2.5,10,12,15,"kg stack"],
+  ["Dead bug","dead-bug",0,0,8,10,12,"bodyweight",true],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
 const GYM_LIFT_B = [
@@ -855,20 +853,26 @@ const GYM_LIFT_B = [
   ["Glute bridge","glute-bridge",0,5,10,12,15,"bodyweight / plate"],
   ["Dumbbell curl","biceps-curl",4,1,10,12,15,"kg each"],
   ["Cable rope triceps pushdown","triceps-pushdown",10,2.5,10,12,15,"kg stack"],
+  ["Cable Pallof press","pallof-press",5,2.5,8,10,12,"kg stack",true],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
-const EASY_GYM = [["Treadmill walk","30 min · 4.5 km/h · 1% incline","incline-main"]];
+const RECOVERY_STRETCHES = [
+  ["Half-kneeling hip flexor rock","2 × 8 reps/side","hip-flexor-rock"],
+  ["Wall chest opener","2 × 30 sec/side","wall-chest-stretch"],
+  ["Open-book upper-back rotation","2 × 8 reps/side","open-book-rotation"]
+];
+const EASY_GYM = [["Treadmill walk","30 min · 4.5 km/h · 1% incline","incline-main"],...RECOVERY_STRETCHES];
 const WORKOUT = [
   {day:"Mon",title:"Strength A",type:"Gym · full body",gym:GYM_LIFT_A},
-  {day:"Tue",title:"Treadmill",type:"Gym · easy day",gym:EASY_GYM},
+  {day:"Tue",title:"Treadmill + stretches",type:"Gym · easy day",gym:EASY_GYM},
   {day:"Wed",title:"Strength B",type:"Gym · full body",gym:GYM_LIFT_B},
-  {day:"Thu",title:"Treadmill",type:"Gym · easy day",gym:EASY_GYM},
+  {day:"Thu",title:"Treadmill + stretches",type:"Gym · easy day",gym:EASY_GYM},
   {day:"Fri",title:"Strength A",type:"Gym · full body",gym:GYM_LIFT_A},
-  {day:"Sat",title:"Treadmill",type:"Gym · easy day",gym:[["Treadmill walk","35 min · 4.5 km/h · 2% incline","incline-main"]]},
-  {day:"Sun",title:"Treadmill",type:"Gym · easy day",gym:[["Treadmill walk","20 min · 4.0 km/h · 0% incline","incline-main"]]}
+  {day:"Sat",title:"Rest",type:"Rest day",gym:[]},
+  {day:"Sun",title:"Rest",type:"Rest day",gym:[]}
 ];
 const FEB15 = new Date(2027, 1, 15);
-const TRAINING_START = new Date(2026, 11, 16);
+const TRAINING_START = new Date(2026, 11, 14);
 
 /* ---------- Tabs ---------- */
 document.querySelectorAll('.tabbar .tab').forEach(btn=>{
@@ -1008,13 +1012,13 @@ function exRow(e){
   const url=meta?.moveKitUrl||'';
   let prescription=e[1];
   if(isLift){
-    const [, , baseKg, stepKg, reps1, reps2, reps3, unit]=e;
+    const [, , baseKg, stepKg, reps1, reps2, reps3, unit, perSide]=e;
     const week=progressionWeek();
     const block=Math.floor((week-1)/3);
     const reps=[reps1,reps2,reps3][(week-1)%3];
     const load=Number((baseKg+stepKg*block).toFixed(1));
-    const loadText=unit==='bodyweight / plate'?(block===0?'bodyweight':`${load} kg plate`):`${load} ${unit}`;
-    prescription=`2 × ${reps} reps · ${loadText}`;
+    const loadText=unit==='bodyweight / plate'?(block===0?'bodyweight':`${load} kg plate`):unit==='bodyweight'?'bodyweight':`${load} ${unit}`;
+    prescription=`2 × ${reps} reps${perSide?'/side':''} · ${loadText}`;
   }
   const link=url?`<a class="ex-vid" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} animation in MoveKit" title="Open MoveKit animation">${VID_ICON}</a>`:`<span class="ex-lead-gap" aria-hidden="true"></span>`;
   return `<div class="ex"><span class="ex-lead">${link}</span><span class="ex-body"><span class="ex-name">${name}</span></span><span class="sr">${prescription}</span></div>`;
@@ -1029,9 +1033,10 @@ function renderWorkout(){
   document.getElementById('wkDayTitle').textContent=`${WK_DAY_LABEL[w.day]} · Week ${progressionWeek()} · ${w.title}`;
   document.getElementById('wkDayType').textContent=w.type;
   const details=document.getElementById('wkDetails');
+  if(!w.gym.length){details.innerHTML='';return;}
   const instruction=w.title.includes('Strength')
     ? 'Rest 90 sec between sets. If you cannot finish the reps with controlled form, repeat the previous week’s load.'
-    : 'Keep the walk easy enough to speak in full sentences.';
+    : 'Easy walk: you should be able to speak in full sentences. If not, lower the speed.';
   details.innerHTML=`<div class="ex-list">${w.gym.map(exRow).join('')}</div><p class="note">${instruction}</p>`;
 }
 
