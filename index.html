@@ -840,16 +840,16 @@ const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const GYM_UPPER_A = [
   ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
   ["Wall chest opener","2 × 30 sec/side","wall-chest-stretch"],
-  ["Barbell bench press","barbell-bench",20,2.5,8,10,12,"kg total",false,3],
-  ["Seated cable row","seated-cable-row",20,2.5,8,10,12,"kg stack",false,3],
-  ["Standing dumbbell overhead press","shoulder-press",5,1,8,10,12,"kg each"],
+  ["Barbell bench press","barbell-bench",20,2.5,6,8,10,"kg total",false,4],
+  ["Seated cable row","seated-cable-row",20,2.5,8,10,12,"kg stack",false,4],
+  ["Standing dumbbell overhead press","shoulder-press",5,1,8,10,12,"kg each",false,3],
   ["Dumbbell curl","biceps-curl",4,1,10,12,15,"kg each",false,3],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
 const GYM_LOWER_A = [
   ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
   ["Half-kneeling hip flexor rock","2 × 8 reps/side","hip-flexor-rock"],
-  ["Barbell back squat","barbell-squat",20,2.5,8,10,12,"kg total",false,3],
+  ["Barbell back squat","barbell-squat",20,2.5,6,8,10,"kg total",false,3],
   ["Seated leg curl","seated-leg-curl",15,2.5,8,10,12,"kg stack",false,3],
   ["Dead bug","dead-bug",0,0,8,10,12,"bodyweight",true],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
@@ -857,22 +857,25 @@ const GYM_LOWER_A = [
 const GYM_UPPER_B = [
   ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
   ["Open-book upper-back rotation","2 × 8 reps/side","open-book-rotation"],
-  ["Dumbbell bench press","chest-press",7.5,1,8,10,12,"kg each",false,3],
-  ["Lat pulldown","lat-pulldown-wide",20,2.5,8,10,12,"kg stack",false,3],
+  ["Dumbbell bench press","chest-press",7.5,1,8,10,12,"kg each",false,4],
+  ["Lat pulldown","lat-pulldown-wide",20,2.5,8,10,12,"kg stack",false,4],
   ["Cable rope triceps pushdown","triceps-pushdown",10,2.5,10,12,15,"kg stack",false,3],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
 const GYM_LOWER_B = [
   ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
-  ["Barbell Romanian deadlift","barbell-rdl",20,2.5,8,10,12,"kg total",false,3],
+  ["Barbell Romanian deadlift","barbell-rdl",20,2.5,6,8,10,"kg total",false,3],
   ["Machine leg press","leg-press",40,5,8,10,12,"kg stack",false,3],
   ["Cable Pallof press","pallof-press",5,2.5,8,10,12,"kg stack",true],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
-const GYM_ARMS = [
+const GYM_UPPER_ACCESSORY = [
   ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
+  ["Incline dumbbell press","incline-press",5,1,8,10,12,"kg each",false,2],
+  ["Chest-supported dumbbell row","one-arm-db-row",7.5,2.5,8,10,12,"kg each",false,2],
   ["Single-arm dumbbell hammer curl","hammer-curl",4,1,10,12,15,"kg each",true,3],
   ["Cable overhead triceps extension","oh-triceps",5,2.5,10,12,15,"kg stack",false,3],
+  ["Dumbbell lateral raise","lateral-raise",3,1,10,12,15,"kg each",false,2],
   ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
 ];
 const WORKOUT = [
@@ -881,7 +884,7 @@ const WORKOUT = [
   {day:"Wed",title:"Lower A",type:"Squat · hamstrings · core",gym:GYM_LOWER_A},
   {day:"Thu",title:"Upper B",type:"Chest · back · triceps",gym:GYM_UPPER_B},
   {day:"Fri",title:"Lower B",type:"Deadlift · legs · core",gym:GYM_LOWER_B},
-  {day:"Sat",title:"Arms",type:"Biceps · triceps",gym:GYM_ARMS},
+  {day:"Sat",title:"Upper + arms",type:"Chest · back · shoulders · arms",gym:GYM_UPPER_ACCESSORY},
   {day:"Sun",title:"Rest",type:"Rest day",gym:[]}
 ];
 const FEB15 = new Date(2027, 1, 15);
@@ -1048,7 +1051,7 @@ function renderWorkout(){
   document.getElementById('wkDayType').textContent=w.type;
   const details=document.getElementById('wkDetails');
   if(!w.gym.length){details.innerHTML='';return;}
-  const instruction='Keep treadmill at a pace where you can speak in full sentences. Rest 2 min after barbell lifts and 90 sec after other sets. Use each load only while reps stay controlled; ask gym staff to check your first barbell setup.';
+  const instruction='Keep treadmill easy enough to speak in full sentences. Before barbell lifts, do 8 reps with the empty bar; when adding weight, do 5 reps at the previous load. Rest 2–3 min after compound sets and 90 sec after arm/core sets. Add weight only when all reps are controlled; otherwise repeat your last good load. Ask gym staff to check your first setup.';
   details.innerHTML=`<div class="ex-list">${w.gym.map(exRow).join('')}</div><p class="note">${instruction}</p>`;
 }
 
