@@ -693,7 +693,7 @@
   <div class="sub">Feb 15 check-in: 85 kg is an aggressive stretch. A safer expected range is about 86–91 kg.</div>
   <div class="goal-strip">
     <div class="pill">To Feb 15 <b id="daysLeft">-</b> days</div>
-    <div class="pill">Protein target <b>130</b> g/day</div>
+    <div class="pill">Protein guide <b>~110</b> g/day</div>
     <div class="pill">Gym <b>5</b> days/week</div>
   </div>
 </header>
@@ -812,22 +812,26 @@ function fmtKcal(n){ return Math.round(n).toLocaleString("en-IN"); }
 function fmtProt(n){ return Math.round(n); }
 
 const RECIPES = {
-  B1:{type:"Breakfast",name:"Muesli or granola + milk + eggs · 5 min",protein:26,ing:["Muesli or granola 50 g","Milk 250 ml","2 boiled eggs"],steps:["Pour 50 g muesli or granola into a bowl and add 250 ml milk.","Eat 2 boiled eggs alongside. Boil eggs ahead and refrigerate for quick breakfasts.","Choose plain or lower-sugar granola; check the milk and cereal labels for protein."]},
-  L1:{type:"Lunch",name:"Grilled chicken sandwich · 15 min",protein:42,ing:["Chicken breast 160 g","2 slices whole-wheat bread","Frozen vegetables 100 g","Curd 1 tbsp"],steps:["Use a thin chicken fillet. Season with salt, pepper and a little curd; pan-grill until the centre reaches 74°C.","Toast bread; add sliced chicken.","Microwave frozen vegetables for 3–4 minutes as a side.","Cook extra chicken for tomorrow’s meal if convenient."]},
-  L2:{type:"Lunch",name:"Chicken + rice bowl · 15 min",protein:47,ing:["Chicken breast 180 g","Cooked rice 150 g","Frozen vegetables 150 g","Onion or tomato (optional)"],steps:["Use a thin fillet. Pan-grill seasoned chicken until the centre reaches 74°C.","Microwave cooked rice and frozen vegetables.","Serve together with a little curd or tomato-onion topping."]},
-  L3:{type:"Lunch",name:"Paneer, dal + ready roti · 10 min",protein:42,ing:["Paneer 150 g","Ready dal 150 g","2 ready rotis","Frozen vegetables 100 g"],steps:["Heat paneer cubes with frozen vegetables in a non-stick pan for 5 minutes.","Microwave ready dal and rotis.","Serve together. No dough or roti making needed."]},
-  S1:{type:"Snack",name:"High-protein yogurt + apple · 2 min",protein:16,ing:["High-protein yogurt cup (check label for 15 g protein)","1 apple"],steps:["Open the yogurt and eat with a washed apple."]},
-  S2:{type:"Snack",name:"Whey + banana · 2 min",protein:24,ing:["Whey protein 30 g","1 banana","Water"],steps:["Shake one scoop with water. Eat a banana alongside."]},
-  S3:{type:"Snack",name:"2 boiled eggs + papaya · 2 min",protein:13,ing:["2 boiled eggs","Papaya 150 g"],steps:["Peel the pre-boiled eggs and eat with papaya."]},
-  D1:{type:"Dinner",name:"Quick grilled chicken + veg · 15 min",protein:46,ing:["Chicken breast 180 g","Frozen vegetables 200 g","Cooked rice 120 g","Curd 2 tbsp"],steps:["Use a thin fillet. Season and pan-grill chicken until the centre reaches 74°C.","Microwave frozen vegetables for 4 minutes; serve with cooked rice and curd.","For speed, grill an extra portion for tomorrow’s lunch."]},
-  D2:{type:"Dinner",name:"Egg-paneer bhurji + roti · 12 min",protein:49,ing:["3 eggs","Paneer 150 g","Frozen vegetables 100 g","2 ready rotis"],steps:["Crumble paneer into a pan with frozen vegetables; heat for 4 minutes.","Add 3 beaten eggs and scramble until set.","Heat ready rotis and serve."]},
-  D3:{type:"Dinner",name:"Chicken dosa plate · 15 min",protein:48,ing:["Chicken breast 150 g","2 ready dosa batter dosa","1 boiled egg","Frozen vegetables 100 g"],steps:["Use a thin fillet. Pan-grill seasoned chicken until the centre reaches 74°C; slice.","Make 2 dosa, microwave frozen vegetables and add a pre-boiled egg.","Serve together."]}
+  B1:{type:"Breakfast",name:"Muesli + milk + boiled egg · 5 min",protein:25,ing:["Protein muesli or low-sugar granola 50 g","Milk 250 ml","1 boiled egg"],steps:["Pour 50 g muesli or granola into a bowl and add 250 ml milk.","Eat one boiled egg alongside; boil a few ahead for quick breakfasts.","Choose cereal by its label; protein varies between muesli and granola."]},
+  L1:{type:"Lunch",name:"Grilled chicken sandwich · 15 min",protein:34,ing:["Chicken breast 120 g","2 slices whole-wheat bread","Tomato and onion","Curd 1 tbsp"],steps:["Season a thin chicken fillet with salt and pepper; pan-grill until the centre reaches 74°C.","Toast bread, spread a little curd, and add sliced chicken with tomato and onion."]},
+  L2:{type:"Lunch",name:"Egg dosa + sambar · 12 min",protein:24,ing:["2 ready dosa-batter dosas","2 eggs","Ready sambar 250 g","Tomato or onion"],steps:["Make 2 dosa from ready batter.","Scramble 2 eggs with a little onion or tomato.","Heat sambar and serve on the side."]},
+  L3:{type:"Lunch",name:"Paneer, dal + ready roti · 10 min",protein:32,ing:["Paneer 120 g","Ready dal 150 g","1 ready roti","Tomato or onion"],steps:["Warm paneer cubes in a pan with chopped tomato or onion for 4–5 minutes.","Heat the dal and roti; serve together."]},
+  L4:{type:"Lunch",name:"Chana, egg + roti · 10 min",protein:31,ing:["Ready chana masala 150 g","2 eggs","2 ready rotis","Curd 100 g"],steps:["Heat the ready chana and rotis.","Serve with 2 boiled eggs and curd; add chopped tomato or onion if you like."]},
+  L5:{type:"Lunch",name:"Chicken rice bowl · 15 min",protein:33,ing:["Chicken breast 120 g","Cooked rice 150 g","Frozen vegetables 100 g"],steps:["Season and pan-grill a thin chicken fillet until the centre reaches 74°C.","Microwave the rice and a small serving of frozen vegetables; serve with sliced chicken."]},
+  L8:{type:"Lunch",name:"Paneer toastie · 10 min",protein:30,ing:["Paneer 120 g","2 slices whole-wheat bread","Tomato","Curd 1 tbsp"],steps:["Mash paneer with chopped tomato, salt and pepper.","Fill the bread and toast in a pan until crisp on both sides."]},
+  L7:{type:"Lunch",name:"Paneer dosa · 12 min",protein:31,ing:["Paneer 120 g","2 ready dosa-batter dosas","Curd 100 g","Tomato"],steps:["Crumble paneer with chopped tomato, salt and pepper.","Make 2 dosa and fill with the paneer; have curd on the side."]},
+  S1:{type:"Snack",name:"Whey + fruit · 2 min",protein:24,ing:["Whey protein 30 g","1 banana, apple or papaya portion","Water"],steps:["Shake one scoop with water; eat one portion of fruit alongside."]},
+  D2:{type:"Dinner",name:"Grilled chicken rice bowl · 15 min",protein:33,ing:["Chicken breast 120 g","Cooked rice 150 g","Frozen vegetables 100 g"],steps:["Season and pan-grill a thin chicken fillet until the centre reaches 74°C.","Microwave the rice and a small serving of frozen vegetables; serve with sliced chicken."]},
+  D3:{type:"Dinner",name:"Egg bhurji, dal + roti · 12 min",protein:30,ing:["2 eggs","Ready dal 200 g","2 ready rotis","Curd 100 g","Tomato and onion"],steps:["Scramble 2 eggs with chopped tomato and onion.","Heat the dal and rotis; serve with a little curd."]},
+  D6:{type:"Dinner",name:"Paneer bhurji + roti · 12 min",protein:30,ing:["Paneer 120 g","1 ready roti","Curd 100 g","Tomato and onion"],steps:["Crumble paneer into a pan with chopped tomato and onion; cook for 5 minutes.","Heat the roti and serve with curd."]},
+  D7:{type:"Dinner",name:"Chana, egg + roti · 10 min",protein:31,ing:["Ready chana masala 150 g","2 eggs","2 ready rotis","Curd 100 g"],steps:["Heat the ready chana and rotis.","Serve with 2 boiled eggs and curd; add chopped tomato or onion if you like."]},
+  D8:{type:"Dinner",name:"Egg sandwich + curd · 10 min",protein:24,ing:["2 eggs","2 slices whole-wheat bread","Tomato","Curd 100 g"],steps:["Scramble 2 eggs with chopped tomato.","Toast the bread and fill with the eggs; have curd on the side."]},
 };
 
 const PLAN = {
-  Mon:["B1","L1","S1","D1"], Tue:["B1","L2","S2","D2"],
-  Wed:["B1","L1","S2","D1"], Thu:["B1","L3","S1","D3"],
-  Fri:["B1","L2","S2","D1"], Sat:["B1","L1","S3","D2"], Sun:["B1","L3","S1","D3"]
+  Mon:["B1","L8","S1","D3"], Tue:["B1","L2","S1","D2"],
+  Wed:["B1","L3","S1","D8"], Thu:["B1","L4","S1","D6"],
+  Fri:["B1","L5","S1","D8"], Sat:["B1","L1","S1","D7"], Sun:["B1","L7","S1","D3"]
 };
 const MEAL_TYPES = ["Breakfast","Lunch","Snack","Dinner"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
@@ -933,8 +937,8 @@ function renderDayCard(){
     </button>`;
   }).join('');
   card.innerHTML=`<h2>${activePlanDay===weekdayKey()?'Today · ':''}${activePlanDay} · ${date}</h2>
-    <p class="note">About ${total} g protein today · target 130 g. Estimates; check product labels.</p>${meals}
-    <p class="note"><b>Fruit to buy this week:</b> 6 bananas, 4 apples, 1 small papaya. Veg: your frozen mix; onion and tomato only if needed.</p>`;
+    <p class="note">About ${total} g protein today · guide ~110 g. Estimates; check product labels.</p>${meals}
+    <p class="note"><b>Fruit to buy this week:</b> 3 bananas, 2 apples, 1 small papaya. Use frozen vegetables in a few meals; onion and tomato for the rest.</p>`;
   card.querySelectorAll('.meal').forEach(btn=>btn.addEventListener('click',()=>openRecipeDialog(btn.dataset.recipe,btn)));
 }
 
