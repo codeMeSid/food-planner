@@ -784,7 +784,7 @@ const MACRO_RULES = [
   { re:/mixed veggies\s+(\d+)\s*g/i, kcal:g=>g*0.30, protein:g=>g*0.02 },
   { re:/(?:olive oil|oil or ghee|ghee)\s+([\d.]+)\s*tsp/i, kcal:n=>n*40, protein:()=>0 },
   { re:/whey protein\s+(\d+)\s*g/i, kcal:g=>g*(115/30), protein:g=>g*(23/30) },
-  { re:/phulka\s+(\d+)/i, kcal:n=>n*80, protein:n=>n*2.5 }
+  { re:/cooked brown rice\s+(\d+)\s*g/i, kcal:g=>g*1.23, protein:g=>g*0.027 }
 ];
 
 function lineMacros(line){
@@ -824,16 +824,16 @@ const RECIPES = {
   B1:{type:"Breakfast",name:"Muesli + milk + boiled egg · 5 min",protein:25,ing:["Protein muesli or low-sugar granola 50 g","Milk 250 ml","1 boiled egg"],steps:["Pour 50 g muesli or granola into a bowl and add 250 ml milk.","Eat one boiled egg alongside; boil a few ahead for quick breakfasts.","Choose cereal by its label; protein varies between muesli and granola."]},
   L1:{type:"Lunch",name:"Grilled chicken sandwich · 15 min",protein:34,ing:["Chicken breast 120 g","2 slices whole-wheat bread","Tomato and onion","Curd 1 tbsp"],steps:["Season a thin chicken fillet with salt and pepper; pan-grill until the centre reaches 74°C.","Toast bread, spread a little curd, and add sliced chicken with tomato and onion."]},
   L2:{type:"Lunch",name:"Egg dosa + sambar · 12 min",protein:24,ing:["2 ready dosa-batter dosas","2 eggs","Ready sambar 250 g","Tomato or onion"],steps:["Make 2 dosa from ready batter.","Scramble 2 eggs with a little onion or tomato.","Heat sambar and serve on the side."]},
-  L3:{type:"Lunch",name:"Paneer, dal + ready roti · 10 min",protein:32,ing:["Paneer 120 g","Ready dal 150 g","1 ready roti","Tomato or onion"],steps:["Warm paneer cubes in a pan with chopped tomato or onion for 4–5 minutes.","Heat the dal and roti; serve together."]},
-  L4:{type:"Lunch",name:"Chana, egg + roti · 10 min",protein:31,ing:["Ready chana masala 150 g","2 eggs","2 ready rotis","Curd 100 g"],steps:["Heat the ready chana and rotis.","Serve with 2 boiled eggs and curd; add chopped tomato or onion if you like."]},
-  L5:{type:"Lunch",name:"Chicken rice bowl · 15 min",protein:33,ing:["Chicken breast 120 g","Cooked rice 150 g","Frozen vegetables 100 g"],steps:["Season and pan-grill a thin chicken fillet until the centre reaches 74°C.","Microwave the rice and a small serving of frozen vegetables; serve with sliced chicken."]},
+  L3:{type:"Lunch",name:"Paneer, dal + brown rice · 10 min",protein:31,ing:["Paneer 120 g","Ready dal 150 g","Brown rice, raw 25 g","Tomato or onion"],steps:["Cook the brown rice ahead; 25 g raw makes roughly 75 g cooked.","Warm paneer cubes with chopped tomato or onion for 4–5 minutes. Heat the dal and rice; serve together."]},
+  L4:{type:"Lunch",name:"Chana, egg + brown rice · 10 min",protein:30,ing:["Ready chana masala 150 g","2 eggs","Brown rice, raw 50 g","Curd 100 g"],steps:["Cook the brown rice ahead; 50 g raw makes roughly 150 g cooked. Heat the chana and rice.","Serve with 2 boiled eggs and curd; add chopped tomato or onion if you like."]},
+  L5:{type:"Lunch",name:"Chicken brown rice bowl · 15 min",protein:33,ing:["Chicken breast 120 g","Brown rice, raw 50 g","Frozen vegetables 100 g"],steps:["Cook the brown rice ahead. Season and pan-grill a thin chicken fillet until the centre reaches 74°C.","Microwave 150 g precooked brown rice and a small serving of frozen vegetables; serve with sliced chicken."]},
   L8:{type:"Lunch",name:"Paneer toastie · 10 min",protein:30,ing:["Paneer 120 g","2 slices whole-wheat bread","Tomato","Curd 1 tbsp"],steps:["Mash paneer with chopped tomato, salt and pepper.","Fill the bread and toast in a pan until crisp on both sides."]},
   L7:{type:"Lunch",name:"Paneer dosa · 12 min",protein:31,ing:["Paneer 120 g","2 ready dosa-batter dosas","Curd 100 g","Tomato"],steps:["Crumble paneer with chopped tomato, salt and pepper.","Make 2 dosa and fill with the paneer; have curd on the side."]},
   S1:{type:"Snack",name:"Whey + fruit · 2 min",protein:24,ing:["Whey protein 30 g","1 banana, apple or papaya portion","Water"],steps:["Shake one scoop with water; eat one portion of fruit alongside."]},
-  D2:{type:"Dinner",name:"Grilled chicken rice bowl · 15 min",protein:33,ing:["Chicken breast 120 g","Cooked rice 150 g","Frozen vegetables 100 g"],steps:["Season and pan-grill a thin chicken fillet until the centre reaches 74°C.","Microwave the rice and a small serving of frozen vegetables; serve with sliced chicken."]},
-  D3:{type:"Dinner",name:"Egg bhurji, dal + roti · 12 min",protein:30,ing:["2 eggs","Ready dal 200 g","2 ready rotis","Curd 100 g","Tomato and onion"],steps:["Scramble 2 eggs with chopped tomato and onion.","Heat the dal and rotis; serve with a little curd."]},
-  D6:{type:"Dinner",name:"Paneer bhurji + roti · 12 min",protein:30,ing:["Paneer 120 g","1 ready roti","Curd 100 g","Tomato and onion"],steps:["Crumble paneer into a pan with chopped tomato and onion; cook for 5 minutes.","Heat the roti and serve with curd."]},
-  D7:{type:"Dinner",name:"Chana, egg + roti · 10 min",protein:31,ing:["Ready chana masala 150 g","2 eggs","2 ready rotis","Curd 100 g"],steps:["Heat the ready chana and rotis.","Serve with 2 boiled eggs and curd; add chopped tomato or onion if you like."]},
+  D2:{type:"Dinner",name:"Grilled chicken brown rice bowl · 15 min",protein:33,ing:["Chicken breast 120 g","Brown rice, raw 50 g","Frozen vegetables 100 g"],steps:["Cook the brown rice ahead. Season and pan-grill a thin chicken fillet until the centre reaches 74°C.","Microwave 150 g precooked brown rice and a small serving of frozen vegetables; serve with sliced chicken."]},
+  D3:{type:"Dinner",name:"Egg bhurji, dal + brown rice · 12 min",protein:29,ing:["2 eggs","Ready dal 200 g","Brown rice, raw 50 g","Curd 100 g","Tomato and onion"],steps:["Scramble 2 eggs with chopped tomato and onion.","Heat the dal and 150 g precooked brown rice (about 50 g raw); serve with a little curd."]},
+  D6:{type:"Dinner",name:"Paneer bhurji + brown rice · 12 min",protein:29,ing:["Paneer 120 g","Brown rice, raw 25 g","Curd 100 g","Tomato and onion"],steps:["Crumble paneer into a pan with chopped tomato and onion; cook for 5 minutes.","Heat 75 g precooked brown rice (about 25 g raw) and serve with curd."]},
+  D7:{type:"Dinner",name:"Chana, egg + brown rice · 10 min",protein:30,ing:["Ready chana masala 150 g","2 eggs","Brown rice, raw 50 g","Curd 100 g"],steps:["Heat the chana and 150 g precooked brown rice (about 50 g raw).","Serve with 2 boiled eggs and curd; add chopped tomato or onion if you like."]},
   D8:{type:"Dinner",name:"Egg sandwich + curd · 10 min",protein:24,ing:["2 eggs","2 slices whole-wheat bread","Tomato","Curd 100 g"],steps:["Scramble 2 eggs with chopped tomato.","Toast the bread and fill with the eggs; have curd on the side."]},
 };
 
@@ -958,6 +958,7 @@ function renderDayCard(){
   }).join('');
   card.innerHTML=`<h2>${activePlanDay===weekdayKey()?'Today · ':''}${activePlanDay} · ${date}</h2>
     <p class="note">About ${total} g protein today · guide ~110 g. Estimates; check product labels.</p>${meals}
+    <p class="note"><b>Brown rice this week:</b> about 350 g raw for all rice meals. Cook in batches, cool promptly and refrigerate; freeze portions for later days. Cooked yield varies.</p>
     <p class="note"><b>Fruit to buy this week:</b> 3 bananas, 2 apples, 1 small papaya. Use frozen vegetables in a few meals; onion and tomato for the rest.</p>`;
   card.querySelectorAll('.meal').forEach(btn=>btn.addEventListener('click',()=>openRecipeDialog(btn.dataset.recipe,btn)));
 }
