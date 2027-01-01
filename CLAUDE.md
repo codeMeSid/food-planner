@@ -11,9 +11,9 @@ Plate 78 is a static, installable PWA hosted from the repository root on GitHub 
 
 ## Editing
 
-- Edit `RECIPES` and `PLAN` for meals. Keep servings quick and practical with the user's preferred foods and available vegetables.
-- Edit the `GYM_*` arrays and `WORKOUT` for training. Schedule five lifting days Tuesday through Saturday; Sunday and Monday are rest days. Treadmill is only each lifting day's warm-up and cool-down. Include direct arm and core work with measured progression.
+- Edit `RECIPES` and `DAY_PLAN` for meals and the daily task sheet. Keep servings, ingredients, and cooking steps aligned with the daily plan.
+- Edit `WORKOUT` and the week-by-week prescription tables for training. Monday is Upper A, Tuesday is intervals and abs, Wednesday is Lower A, Thursday is stamina walk, Friday is Upper B, Saturday is Lower B, and Sunday is rest.
 - For clickable exercise demonstrations, use the matching `moveKitUrl` or `youtubeUrl` in `exercises.json`; links open in a new tab.
-- Workout rows display the current week’s exact reps, load, treadmill speed, and incline. Progression starts from conservative novice estimates.
-- Fruit guidance is shown with the selected day's meals. There is no grocery checklist section.
+- Workout rows display the selected week’s exact sets, reps, load, time, speed, and incline from the 8-week gym charts starting 4 Jan.
+- Fruit, chaas, kanji from week 2, water checkpoints, and evening supplements are shown with the selected day's tasks. There is no grocery checklist section.
 - GitHub Pages uses relative paths. Configure Settings → Pages to deploy `main` from `/ (root)`.

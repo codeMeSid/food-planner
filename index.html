@@ -25,22 +25,20 @@
     font-display: swap;
   }
   :root{
-    /* Triad sampled from 3-stripe palette PNG */
-    --sand: #E3CFBB;          /* left stripe — page */
-    --clay: #DBBF9F;          /* middle stripe — surfaces */
-    --terra-brand: #CC956B;   /* right stripe — brand hue */
-    /* Deepened brand for AA interactive fills (white ≥4.5:1) */
+    --sand: #E3CFBB;
+    --clay: #DBBF9F;
+    --terra-brand: #CC956B;
     --terra: #9A6240;
-    --terra-deep: #65422A;    /* accent on clay ≥4.5:1 AA */
+    --terra-deep: #65422A;
     --terra-bright: #65422A;
     --terra-dim: color-mix(in srgb, var(--terra-brand) 22%, transparent);
     --on-terra: #FFFFFF;
     --bg: var(--sand);
-    --bg-raised: #E0C9B1;     /* subtle step sand→clay */
+    --bg-raised: #E0C9B1;
     --bg-card: var(--clay);
     --line: #D4BFA6;
-    --ink: #2A1C14;           /* warm near-black from brand hue */
-    --muted: #5C4335;         /* darker clay tint, not cool gray */
+    --ink: #2A1C14;
+    --muted: #5C4335;
     --risk-low: #3F6B45;
     --risk-low-dim: color-mix(in srgb, var(--risk-low) 16%, transparent);
     --danger: #A33A2E;
@@ -102,7 +100,6 @@
     text-wrap:balance;
     line-height:1.25;
   }
-  .mono{ font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing:0; word-spacing:0; }
   a{color:inherit;}
   :focus-visible{ outline: 2px solid var(--terra); outline-offset: 2px; }
   button, input{ font-family: inherit; }
@@ -176,7 +173,6 @@
   .card h2{ font-size:1.125rem; letter-spacing:-0.03em; }
   .card h3{ font-size:0.9375rem; letter-spacing:-0.02em; }
 
-  /* Meal plan: sand page shows through as white space between clay tiles */
   #dayCard{
     display:flex;
     flex-direction:column;
@@ -187,7 +183,14 @@
     padding:0;
   }
   #dayCard > h2{
+    padding:0 var(--space-1) 0;
+    text-wrap:pretty;
+  }
+  #dayCard > .day-title{
+    margin:0;
     padding:0 var(--space-1) var(--space-1);
+    color:var(--muted);
+    font-weight:600;
   }
   #dayCard > .note{
     margin-top:0;
@@ -196,62 +199,23 @@
     background:var(--bg-raised);
     border-radius:var(--radius);
   }
-  .meal-pre{
-    list-style:none; margin:0; padding:var(--space-3) var(--space-4);
-    background:var(--bg-raised); border-radius:var(--radius);
-    font-size:0.875rem; line-height:1.4;
-  }
-  .meal-pre li{
-    padding:6px 0; border-bottom:1px solid color-mix(in srgb, var(--line) 70%, transparent);
-  }
-  .meal-pre li:last-child{ border-bottom:none; padding-bottom:0; }
-  .meal-pre li:first-child{ padding-top:0; }
-  .meal-pre b{ font-weight:650; color:var(--terra-deep); }
 
-  .day-switch{
+  .day-switch, .week-switch{
     display:flex; gap:var(--space-2); overflow-x:auto; overscroll-behavior-x:contain;
     margin-bottom:var(--space-3); scrollbar-width:none;
     -webkit-overflow-scrolling:touch;
   }
-  .day-switch.meal-rows{
-    flex-direction:column; overflow-x:visible; gap:var(--space-2);
-  }
-  .day-switch .day-row{
-    display:flex; gap:var(--space-2); overflow-x:auto; overscroll-behavior-x:contain;
-    scrollbar-width:none; -webkit-overflow-scrolling:touch;
-  }
-  .day-switch::-webkit-scrollbar,
-  .day-switch .day-row::-webkit-scrollbar{ display:none; }
-  .day-switch button{
+  .day-switch::-webkit-scrollbar, .week-switch::-webkit-scrollbar{ display:none; }
+  .day-switch button, .week-switch button{
     flex:0 0 auto; min-height:44px; min-width:44px;
     background:var(--bg-raised); border:none; color:var(--muted);
     padding:8px 12px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer;
     letter-spacing:0.01em;
     transition: background .15s var(--ease), color .15s var(--ease);
   }
-  .day-switch button:hover{ color:var(--ink); background:var(--clay); }
-  .day-switch button.on{ background:var(--terra); color:var(--on-terra); }
-
-  .place-switch{
-    display:flex; gap:3px; margin:0 0 var(--space-4);
-    padding:4px;
-    background: color-mix(in srgb, var(--sand) 55%, var(--bg-raised));
-    border-radius:14px;
-  }
-  .place-switch button{
-    flex:1; min-height:44px; min-width:0;
-    background:transparent; border:none; color:var(--muted);
-    padding:8px 6px; border-radius:11px; font-size:12px; font-weight:650; cursor:pointer;
-    letter-spacing:0.02em;
-    transition: background .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease);
-  }
-  .place-switch button:hover{ color:var(--ink); background: color-mix(in srgb, var(--clay) 70%, transparent); }
-  .place-switch button.on{
-    background:var(--terra); color:var(--on-terra);
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 14%, transparent),
-                0 3px 8px color-mix(in srgb, var(--ink) 10%, transparent);
-  }
-  .place-switch button:focus-visible{ outline-offset: 1px; }
+  .day-switch button:hover, .week-switch button:hover{ color:var(--ink); background:var(--clay); }
+  .day-switch button.on, .week-switch button.on{ background:var(--terra); color:var(--on-terra); }
+  .day-switch button.today:not(.on){ box-shadow: inset 0 0 0 2px var(--terra); color:var(--ink); }
 
   #wkDayCard{
     padding-top: var(--space-4);
@@ -274,39 +238,10 @@
     flex-direction:column;
     gap: var(--space-2);
   }
-  .ex-list-empty{
-    margin:0;
-    padding: var(--space-4);
-    text-align:center;
-    background: color-mix(in srgb, var(--sand) 45%, transparent);
-    border-radius: 12px;
-    font-size:0.875rem;
-    color:var(--muted);
-    line-height:1.5;
-  }
-  .ex-list-empty b{ color:var(--terra-bright); font-weight:650; }
-
-  .ex-animation{
-    grid-column:1 / -1;
-    width:100%;
-    padding-top:var(--space-2);
-  }
-  .ex-animation[hidden]{ display:none; }
-  .animation-stage{
-    width:min(100%, 360px);
-    margin:0 auto;
-    overflow:hidden;
-    border-radius:14px;
-    background:var(--bg-raised);
-    border:1px solid color-mix(in srgb, var(--line) 65%, transparent);
-  }
-  .animation-stage svg{ display:block; width:100%; height:auto; }
-  .animation-caption{ margin:var(--space-2) 0 0; text-align:center; font-size:0.75rem; color:var(--muted); }
-
   .ex{
     display:grid;
-    grid-template-columns: 72px minmax(0, 1fr) auto;
-    align-items:center;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items:start;
     gap: var(--space-3);
     padding: var(--space-3);
     min-height:56px;
@@ -321,28 +256,13 @@
     display:grid; place-items:center;
     flex-shrink:0;
   }
-  .ex-lead-gap{
-    width:72px; height:44px;
-  }
+  .ex-lead-gap{ width:72px; height:44px; }
   .ex-body{ min-width:0; }
   .ex-name{
     display:block;
     font-weight:600;
     letter-spacing:-0.015em;
     color:var(--ink);
-  }
-  .ex .sr{
-    font-family: inherit;
-    font-variant-numeric:tabular-nums;
-    color:var(--terra-deep);
-    font-size:11px;
-    font-weight:700;
-    letter-spacing:0.02em;
-    white-space:nowrap;
-    padding:6px 10px;
-    border-radius:999px;
-    background: color-mix(in srgb, var(--terra-brand) 22%, transparent);
-    justify-self:end;
   }
   .ex-prescription{
     display:block;
@@ -352,8 +272,13 @@
     font-variant-numeric:tabular-nums;
     margin-top:4px;
   }
-  .ex .sr.is-ghost{
-    visibility:hidden;
+  .ex-cue{
+    display:block;
+    color:var(--muted);
+    font-size:0.75rem;
+    font-weight:400;
+    margin-top:4px;
+    line-height:1.4;
   }
   .ex-vid{
     min-width:72px; height:44px; padding:0 8px; margin:0;
@@ -369,11 +294,6 @@
     color: var(--terra);
   }
   .ex-vid:active{ transform: scale(0.96); }
-  .ex-vid:disabled, .ex-vid.is-empty{
-    opacity:0.42; cursor:not-allowed;
-    transform:none;
-  }
-  .ex-vid:focus-visible{ outline: 2px solid var(--terra); outline-offset: 2px; }
   .ex-vid svg{ width:16px; height:16px; display:block; flex-shrink:0; }
   .ex-vid-label{ font-size:0.72rem; font-weight:700; }
   .ex.ex-sep{
@@ -388,11 +308,8 @@
     font-size:0.75rem; font-weight:700; color:var(--terra-bright);
     letter-spacing:0.06em; text-transform:uppercase;
   }
-  .ex.ex-sep .sr{ display:none; }
   @media (prefers-reduced-motion: no-preference){
-    .ex-list .ex{
-      animation: exIn .22s var(--ease) both;
-    }
+    .ex-list .ex{ animation: exIn .22s var(--ease) both; }
     .ex-list .ex:nth-child(1){ animation-delay: 0ms; }
     .ex-list .ex:nth-child(2){ animation-delay: 20ms; }
     .ex-list .ex:nth-child(3){ animation-delay: 40ms; }
@@ -408,8 +325,8 @@
     }
   }
 
-  .meal{
-    display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-3);
+  .meal, .task{
+    display:block;
     text-align:left;
     padding:var(--space-4);
     margin:0;
@@ -417,26 +334,16 @@
     border:none;
     background:var(--bg-card);
     color:inherit;
-    cursor:pointer;
     border-radius:var(--radius);
     min-height:52px;
   }
-  .meal:hover{ background:color-mix(in srgb, var(--clay) 85%, var(--terra) 15%); }
-  .meal:active{ background:color-mix(in srgb, var(--clay) 80%, var(--terra) 20%); }
-  .meal .when{ font-size:12px; color:var(--terra-bright); font-weight:600; margin-bottom:2px; letter-spacing:0.02em;}
-  .meal .name{ font-size:1rem; font-weight:600; margin-bottom:var(--space-1); letter-spacing:-0.02em; }
-  .meal .items{ font-size:0.875rem; color:var(--muted); line-height:1.5; }
-  .meal .hint{ font-size:12px; color:var(--terra-bright); margin-top:var(--space-2); font-weight:600; }
-  .meal .risk{
-    flex:0 0 auto; align-self:flex-start;
-    font-size:11px; font-weight:600; padding:4px 8px; border-radius:999px; white-space:nowrap;
-  }
-  @media (max-width: 360px){
-    .meal{ flex-wrap:wrap; }
-    .meal .risk{ margin-top:var(--space-2); }
-  }
-  .risk.low{ background:var(--risk-low-dim); color:var(--risk-low); }
-  .risk.med{ background:var(--terra-dim); color:var(--terra-deep); }
+  button.meal, button.task{ cursor:pointer; }
+  button.meal:hover, button.task:hover{ background:color-mix(in srgb, var(--clay) 85%, var(--terra) 15%); }
+  button.meal:active, button.task:active{ background:color-mix(in srgb, var(--clay) 80%, var(--terra) 20%); }
+  .meal .when, .task .when{ font-size:12px; color:var(--terra-bright); font-weight:600; margin-bottom:2px; letter-spacing:0.02em;}
+  .meal .name, .task .name{ font-size:1rem; font-weight:600; margin-bottom:var(--space-1); letter-spacing:-0.02em; }
+  .meal .items, .task .items{ font-size:0.875rem; color:var(--muted); line-height:1.5; }
+  .meal .hint, .task .hint{ font-size:12px; color:var(--terra-bright); margin-top:var(--space-2); font-weight:600; }
 
   .note{ font-size:0.875rem; color:var(--muted); line-height:1.55; margin-top:var(--space-3); padding-top:var(--space-3); border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent); max-width:65ch; }
   .note b{ color:var(--terra-bright); font-weight:600; }
@@ -445,134 +352,6 @@
   ul.plain li b{ color:var(--ink); }
   ol.steps{ margin:var(--space-2) 0 0; padding-left:20px; font-size:0.875rem; color:var(--muted); line-height:1.6; }
   ol.steps li{ margin-bottom:var(--space-2); color:var(--ink); }
-
-  .grocery-group h3{ margin-bottom:var(--space-2); color:var(--terra-bright); font-size:0.8125rem; letter-spacing:0.04em; text-transform:uppercase; }
-  .grocery-group{ margin-bottom:var(--space-4); }
-  .grocery-group:last-child{ margin-bottom:0; }
-  .g-list{ list-style:none; margin:0; padding:0; }
-  .g-item{
-    display:grid; grid-template-columns:22px 1fr auto; gap:var(--space-2);
-    align-items:center; min-height:48px; padding:10px 0;
-    border-bottom:1px solid color-mix(in srgb, var(--line) 70%, transparent);
-    cursor:pointer; user-select:none; color:var(--ink); font-size:0.9375rem;
-    transition: color .15s var(--ease), opacity .15s var(--ease);
-  }
-  .g-item:last-child{ border-bottom:none; }
-  .g-item:hover{ color:var(--terra-deep); }
-  .g-item:focus-visible{ outline:2px solid var(--terra-deep); outline-offset:2px; border-radius:4px; }
-  .g-box{
-    width:18px; height:18px; border:1.5px solid var(--terra-deep); border-radius:4px;
-    display:grid; place-items:center; flex-shrink:0;
-  }
-  .g-box::after{ content:""; width:8px; height:8px; border-radius:2px; background:transparent; }
-  .g-item.done .g-box{ background:var(--terra-deep); border-color:var(--terra-deep); }
-  .g-item.done .g-box::after{ background:var(--sand); }
-  .g-name{ line-height:1.35; }
-  .g-qty{
-    font-weight:600; font-variant-numeric:tabular-nums; font-size:0.8125rem;
-    color:var(--terra-bright); white-space:nowrap; text-align:right;
-  }
-  .g-item.done{ opacity:0.72; }
-  .g-item.done .g-name{ text-decoration:line-through; color:var(--muted); }
-  .g-item.done .g-qty{ color:var(--muted); }
-  .g-empty{ font-size:0.875rem; color:var(--muted); padding:var(--space-2) 0; }
-
-  .energy-card{
-    margin-bottom:var(--space-3);
-    padding:var(--space-3) var(--space-4);
-    overflow:hidden;
-  }
-  .energy-toggle{
-    display:flex; align-items:center; justify-content:space-between; gap:var(--space-3);
-    width:100%; min-height:44px; cursor:pointer; position:relative;
-  }
-  .energy-label{
-    flex:1; min-width:0;
-    font-size:0.9375rem; font-weight:600; color:var(--ink);
-    letter-spacing:-0.01em; line-height:1.35;
-  }
-  .energy-check{
-    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
-    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
-  }
-  .energy-switch{
-    flex:0 0 44px;
-    width:44px; height:26px;
-    display:block;
-  }
-  .energy-track{
-    display:block;
-    position:relative;
-    width:44px; height:26px; min-width:44px;
-    border-radius:13px;
-    overflow:hidden;
-    box-sizing:border-box;
-    background:color-mix(in srgb, var(--ink) 14%, var(--sand));
-    box-shadow:inset 0 1px 3px color-mix(in srgb, var(--ink) 18%, transparent);
-    transition: background .25s var(--ease), box-shadow .25s var(--ease);
-  }
-  .energy-thumb{
-    position:absolute; top:2px; left:2px;
-    width:22px; height:22px;
-    border-radius:50%;
-    background:#fff;
-    color:var(--terra-deep);
-    display:grid; place-items:center;
-    box-shadow:0 1px 4px color-mix(in srgb, var(--ink) 22%, transparent);
-    transform:translateX(0) rotate(0deg);
-    transition: transform .28s var(--ease), color .25s var(--ease);
-    will-change:transform;
-  }
-  .energy-thumb svg{ width:12px; height:12px; display:block; }
-  .energy-toggle:has(.energy-check:checked) .energy-track{
-    background:linear-gradient(180deg, var(--terra-brand) 0%, var(--terra) 100%);
-    box-shadow:inset 0 1px 2px color-mix(in srgb, var(--ink) 15%, transparent);
-  }
-  .energy-toggle:has(.energy-check:checked) .energy-thumb{
-    transform:translateX(18px) rotate(180deg);
-    color:var(--terra);
-  }
-  .energy-toggle:has(.energy-check:focus-visible) .energy-track{
-    outline:2px solid var(--terra-deep);
-    outline-offset:2px;
-  }
-  .meal.addon{
-    border:1.5px dashed color-mix(in srgb, var(--terra) 45%, var(--line));
-    background:color-mix(in srgb, var(--bg-card) 88%, var(--sand));
-  }
-  .meal.addon .when{ color:var(--terra); }
-  .addon-heading{
-    font-size:0.8125rem; font-weight:600; color:var(--terra-bright);
-    letter-spacing:0.04em; text-transform:uppercase;
-    padding:var(--space-2) var(--space-1) var(--space-1);
-  }
-
-  .wk-day{ display:flex; justify-content:space-between; align-items:center; padding:var(--space-3) 0; border-bottom:1px solid color-mix(in srgb, var(--line) 70%, transparent); gap:var(--space-3); }
-  .wk-day:last-child{ border-bottom:none; }
-  .wk-day .d{ font-weight:600; font-size:0.9375rem; }
-  .wk-day .t{ font-size:0.8125rem; color:var(--muted); text-align:right; }
-
-  dialog.yt-dialog{
-    width:100%; max-width:none; height:100%; max-height:none;
-    margin:0; padding:0; border:none; background:#000;
-    inset:0;
-  }
-  dialog.yt-dialog::backdrop{ background:#000; }
-  .yt-shell{
-    position:relative; width:100%; height:100%;
-    display:flex; flex-direction:column; background:#000;
-  }
-  .yt-close{
-    position:absolute; z-index:2; top: max(12px, env(safe-area-inset-top));
-    right: max(12px, env(safe-area-inset-right));
-    width:44px; height:44px; border:none; border-radius:12px;
-    background: color-mix(in srgb, #fff 18%, transparent);
-    color:#fff; font-size:1.5rem; line-height:1; cursor:pointer;
-  }
-  .yt-frame-wrap{ flex:1; width:100%; height:100%; }
-  .yt-frame-wrap iframe{
-    width:100%; height:100%; border:0; display:block; background:#000;
-  }
 
   nav.tabbar{
     position:fixed;
@@ -617,7 +396,6 @@
     nav.tabbar{ backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--bg-raised); }
   }
 
-  /* Recipe dialog: mobile sheet */
   dialog.recipe-dialog{
     border: none;
     padding: 0;
@@ -695,31 +473,26 @@
       </svg>
     </div>
     <div class="brand-text">
-      <div class="eyebrow">Your food + training plan</div>
-      <h1>95 → 85 kg</h1>
+      <div class="eyebrow">Daily food + training</div>
+      <h1>Plate 78</h1>
     </div>
   </div>
-  <div class="sub">Feb 15 check-in: 85 kg is an aggressive stretch. A safer expected range is about 86–91 kg.</div>
   <div class="goal-strip">
-    <div class="pill">To Feb 15 <b id="daysLeft">-</b> days</div>
-    <div class="pill">Protein guide <b>~110</b> g/day</div>
-    <div class="pill">Gym <b>5</b> days/week</div>
+    <div class="pill">Week <b id="weekLabel">1</b> of 8</div>
+    <div class="pill">Water <b id="waterLabel">2 L</b></div>
+    <div class="pill">Steps <b id="stepsLabel">7,000</b></div>
   </div>
 </header>
 
 <main id="main">
-
   <section id="today" class="active" role="tabpanel">
+    <div class="week-switch" id="todayWeekSwitch" role="tablist" aria-label="Plan week"></div>
     <div class="day-switch" id="daySwitch" role="tablist" aria-label="Day of week"></div>
-    <div class="card" id="dayCard"></div>
-    <div class="card">
-      <h2>Hydration + supplements</h2>
-      <p class="note">500–600 ml water 2–3 h before training; 200–300 ml 10–20 min before. Sip during, drink to thirst after, and don’t force water.</p>
-      <p class="note"><b>Creatine:</b> 3–5 g monohydrate daily. <b>Whey:</b> one scoop where shown; check the label. Creatine can raise scale weight from water. Ask your clinician first if you have kidney disease.</p>
-    </div>
+    <div id="dayCard"></div>
   </section>
 
   <section id="workout" role="tabpanel">
+    <div class="week-switch" id="wkWeekSwitch" role="tablist" aria-label="Training week"></div>
     <div class="day-switch" id="wkDaySwitch" role="tablist" aria-label="Workout day"></div>
     <div class="card" id="wkDayCard">
       <h2 id="wkDayTitle">Workout</h2>
@@ -727,7 +500,6 @@
       <div id="wkDetails"></div>
     </div>
   </section>
-
 </main>
 
 <nav class="tabbar" role="tablist" aria-label="App sections">
@@ -748,341 +520,519 @@
         <h2 id="dlgTitle"></h2>
         <div class="dlg-meta" id="dlgMeta"></div>
       </div>
-      <button type="button" class="dlg-close" id="dlgClose" aria-label="Close recipe">×</button>
+      <button type="button" class="dlg-close" id="dlgClose" aria-label="Close details">×</button>
     </div>
     <div class="dlg-body" id="dlgBody"></div>
   </div>
 </dialog>
 
 <script>
-/* ---------- Data ---------- */
-/**
- * Macro ledger — raw weights only. First regex match wins.
- * Skim milk ~35 kcal / 3.4 g protein per 100 ml.
- * Yogabar protein muesli ~400 kcal / ~21 g protein per 100 g (label varies).
- * Whey protein powder: ~115 kcal / ~23 g protein per 30 g.
- * Low-fat paneer (Amul Lite-style) ~265 kcal / 18.5 g protein per 100 g.
- * Brown rice (raw) ~365 kcal / 7.5 g protein per 100 g.
- */
-const MACRO_RULES = [
-  { re:/chicken breast[,\s]+raw\s+(\d+)\s*g/i, kcal:g=>g*1.20, protein:g=>g*0.225 },
-  { re:/(\d+)\s*egg whites?/i, kcal:n=>n*17, protein:n=>n*3.6 },
-  { re:/(\d+)\s*boiled eggs?/i, kcal:n=>n*72, protein:n=>n*6.3 },
-  { re:/(?:low-?fat|toned)\s+paneer\s+(\d+)\s*g/i, kcal:g=>g*2.65, protein:g=>g*0.185 },
-  { re:/toned dahi\s+(\d+)\s*g/i, kcal:g=>g*0.60, protein:g=>g*0.035 },
-  { re:/skim milk\s+(\d+)\s*ml/i, kcal:ml=>ml*0.35, protein:ml=>ml*0.034 },
-  { re:/(?:yogabar\s+)?muesli\s+(\d+)\s*g/i, kcal:g=>g*4.00, protein:g=>g*0.21 },
-  { re:/brown rice[,\s]+raw\s+(\d+)\s*g/i, kcal:g=>g*3.65, protein:g=>g*0.075 },
-  { re:/banana\s+(\d+)\s*g/i, kcal:g=>g*0.89, protein:g=>g*0.011 },
-  { re:/papaya\s+(\d+)\s*g/i, kcal:g=>g*0.43, protein:g=>g*0.005 },
-  { re:/apple\s+(\d+)\s*g/i, kcal:g=>g*0.52, protein:g=>g*0.003 },
-  { re:/muskmelon\s+(\d+)\s*g/i, kcal:g=>g*0.34, protein:g=>g*0.008 },
-  { re:/moong sprouts\s+(\d+)\s*g/i, kcal:g=>g*0.30, protein:g=>g*0.08 },
-  { re:/cucumber\s+(\d+)\s*g/i, kcal:g=>g*0.16, protein:g=>g*0.007 },
-  { re:/carrot\s+(\d+)\s*g/i, kcal:g=>g*0.41, protein:g=>g*0.009 },
-  { re:/beetroot\s+(\d+)\s*g/i, kcal:g=>g*0.43, protein:g=>g*0.016 },
-  { re:/mixed veggies\s+(\d+)\s*g/i, kcal:g=>g*0.30, protein:g=>g*0.02 },
-  { re:/(?:olive oil|oil or ghee|ghee)\s+([\d.]+)\s*tsp/i, kcal:n=>n*40, protein:()=>0 },
-  { re:/whey protein\s+(\d+)\s*g/i, kcal:g=>g*(115/30), protein:g=>g*(23/30) },
-  { re:/cooked brown rice\s+(\d+)\s*g/i, kcal:g=>g*1.23, protein:g=>g*0.027 }
-];
-
-function lineMacros(line){
-  for(const rule of MACRO_RULES){
-    const m = line.match(rule.re);
-    if(!m) continue;
-    const n = parseFloat(m[1]);
-    if(!(n > 0)) return { kcal:0, protein:0 };
-    return { kcal: rule.kcal(n), protein: rule.protein(n) };
-  }
-  return { kcal:0, protein:0 };
-}
-
-function recipeMacros(r){
-  if(!r || !r.ing) return { kcal:0, protein:0 };
-  return r.ing.reduce((acc, line)=>{
-    const m = lineMacros(line);
-    acc.kcal += m.kcal;
-    acc.protein += m.protein;
-    return acc;
-  }, { kcal:0, protein:0 });
-}
-
-function dayMacros(ids){
-  return (ids || []).reduce((acc, id)=>{
-    const m = recipeMacros(RECIPES[id]);
-    acc.kcal += m.kcal;
-    acc.protein += m.protein;
-    return acc;
-  }, { kcal:0, protein:0 });
-}
-
-function fmtKcal(n){ return Math.round(n).toLocaleString("en-IN"); }
-function fmtProt(n){ return Math.round(n); }
-
-const RECIPES = {
-  B1:{type:"Breakfast",name:"Muesli + milk + boiled egg · 5 min",protein:25,ing:["Protein muesli or low-sugar granola 50 g","Milk 250 ml","1 boiled egg"],steps:["Pour 50 g muesli or granola into a bowl and add 250 ml milk.","Eat one boiled egg alongside; boil a few ahead for quick breakfasts.","Choose cereal by its label; protein varies between muesli and granola."]},
-  L1:{type:"Lunch",name:"Grilled chicken sandwich · 15 min",protein:34,ing:["Chicken breast 120 g","2 slices whole-wheat bread","Tomato and onion","Curd 1 tbsp"],steps:["Season a thin chicken fillet with salt and pepper; pan-grill until the centre reaches 74°C.","Toast bread, spread a little curd, and add sliced chicken with tomato and onion."]},
-  L2:{type:"Lunch",name:"Egg dosa + sambar · 12 min",protein:24,ing:["2 ready dosa-batter dosas","2 eggs","Ready sambar 250 g","Tomato or onion"],steps:["Make 2 dosa from ready batter.","Scramble 2 eggs with a little onion or tomato.","Heat sambar and serve on the side."]},
-  L3:{type:"Lunch",name:"Paneer, dal + brown rice · 10 min",protein:31,ing:["Paneer 120 g","Ready dal 150 g","Brown rice, raw 25 g","Tomato or onion"],steps:["Cook the brown rice ahead; 25 g raw makes roughly 75 g cooked.","Warm paneer cubes with chopped tomato or onion for 4–5 minutes. Heat the dal and rice; serve together."]},
-  L4:{type:"Lunch",name:"Chana, egg + brown rice · 10 min",protein:30,ing:["Ready chana masala 150 g","2 eggs","Brown rice, raw 50 g","Curd 100 g"],steps:["Cook the brown rice ahead; 50 g raw makes roughly 150 g cooked. Heat the chana and rice.","Serve with 2 boiled eggs and curd; add chopped tomato or onion if you like."]},
-  L5:{type:"Lunch",name:"Chicken brown rice bowl · 15 min",protein:33,ing:["Chicken breast 120 g","Brown rice, raw 50 g","Frozen vegetables 100 g"],steps:["Cook the brown rice ahead. Season and pan-grill a thin chicken fillet until the centre reaches 74°C.","Microwave 150 g precooked brown rice and a small serving of frozen vegetables; serve with sliced chicken."]},
-  L8:{type:"Lunch",name:"Paneer toastie · 10 min",protein:30,ing:["Paneer 120 g","2 slices whole-wheat bread","Tomato","Curd 1 tbsp"],steps:["Mash paneer with chopped tomato, salt and pepper.","Fill the bread and toast in a pan until crisp on both sides."]},
-  L7:{type:"Lunch",name:"Paneer dosa · 12 min",protein:31,ing:["Paneer 120 g","2 ready dosa-batter dosas","Curd 100 g","Tomato"],steps:["Crumble paneer with chopped tomato, salt and pepper.","Make 2 dosa and fill with the paneer; have curd on the side."]},
-  S1:{type:"Snack",name:"Whey + fruit · 2 min",protein:24,ing:["Whey protein 30 g","1 banana, apple or papaya portion","Water"],steps:["Shake one scoop with water; eat one portion of fruit alongside."]},
-  D2:{type:"Dinner",name:"Grilled chicken brown rice bowl · 15 min",protein:33,ing:["Chicken breast 120 g","Brown rice, raw 50 g","Frozen vegetables 100 g"],steps:["Cook the brown rice ahead. Season and pan-grill a thin chicken fillet until the centre reaches 74°C.","Microwave 150 g precooked brown rice and a small serving of frozen vegetables; serve with sliced chicken."]},
-  D3:{type:"Dinner",name:"Egg bhurji, dal + brown rice · 12 min",protein:29,ing:["2 eggs","Ready dal 200 g","Brown rice, raw 50 g","Curd 100 g","Tomato and onion"],steps:["Scramble 2 eggs with chopped tomato and onion.","Heat the dal and 150 g precooked brown rice (about 50 g raw); serve with a little curd."]},
-  D6:{type:"Dinner",name:"Paneer bhurji + brown rice · 12 min",protein:29,ing:["Paneer 120 g","Brown rice, raw 25 g","Curd 100 g","Tomato and onion"],steps:["Crumble paneer into a pan with chopped tomato and onion; cook for 5 minutes.","Heat 75 g precooked brown rice (about 25 g raw) and serve with curd."]},
-  D7:{type:"Dinner",name:"Chana, egg + brown rice · 10 min",protein:30,ing:["Ready chana masala 150 g","2 eggs","Brown rice, raw 50 g","Curd 100 g"],steps:["Heat the chana and 150 g precooked brown rice (about 50 g raw).","Serve with 2 boiled eggs and curd; add chopped tomato or onion if you like."]},
-  D8:{type:"Dinner",name:"Egg sandwich + curd · 10 min",protein:24,ing:["2 eggs","2 slices whole-wheat bread","Tomato","Curd 100 g"],steps:["Scramble 2 eggs with chopped tomato.","Toast the bread and fill with the eggs; have curd on the side."]},
-};
-
-const PLAN = {
-  Mon:["B1","L8","S1","D3"], Tue:["B1","L2","S1","D2"],
-  Wed:["B1","L3","S1","D8"], Thu:["B1","L4","S1","D6"],
-  Fri:["B1","L5","S1","D8"], Sat:["B1","L1","S1","D7"], Sun:["B1","L7","S1","D3"]
-};
-const MEAL_TYPES = ["Breakfast","Lunch","Snack","Dinner"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const WK_DAY_LABEL = {Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday",Sun:"Sunday"};
+const WEEK_STARTS = [
+  new Date(2027,0,4), new Date(2027,0,11), new Date(2027,0,18), new Date(2027,0,25),
+  new Date(2027,1,1), new Date(2027,1,8), new Date(2027,1,15), new Date(2027,1,22)
+];
+const STEPS = [7000,7000,7500,8000,8000,8500,9000,9000];
+const TRAINING_DAYS = {Mon:true,Tue:true,Wed:true,Thu:true,Fri:true,Sat:true,Sun:false};
 
-const GYM_UPPER_A = [
-  ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
-  ["Wall chest opener","2 × 30 sec/side","wall-chest-stretch"],
-  ["Barbell bench press","barbell-bench",20,2.5,6,8,10,"kg total",false,3],
-  ["Seated cable row","seated-cable-row",20,2.5,8,10,12,"kg stack",false,3],
-  ["Standing dumbbell overhead press","shoulder-press",5,1,8,10,12,"kg each",false,3],
-  ["Dumbbell curl","biceps-curl",4,1,10,12,15,"kg each",false,3],
-  ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
-];
-const GYM_LOWER_A = [
-  ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
-  ["Half-kneeling hip flexor rock","2 × 8 reps/side","hip-flexor-rock"],
-  ["Barbell back squat","barbell-squat",20,2.5,6,8,10,"kg total",false,3],
-  ["Seated leg curl","seated-leg-curl",15,2.5,8,10,12,"kg stack",false,3],
-  ["Dead bug","dead-bug",0,0,8,10,12,"bodyweight",true],
-  ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
-];
-const GYM_UPPER_B = [
-  ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
-  ["Open-book upper-back rotation","2 × 8 reps/side","open-book-rotation"],
-  ["Dumbbell bench press","chest-press",7.5,1,8,10,12,"kg each",false,3],
-  ["Lat pulldown","lat-pulldown-wide",20,2.5,8,10,12,"kg stack",false,3],
-  ["Cable rope triceps pushdown","triceps-pushdown",10,2.5,10,12,15,"kg stack",false,3],
-  ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
-];
-const GYM_LOWER_B = [
-  ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
-  ["Dumbbell Romanian deadlift","db-romanian-dl",7.5,1,8,10,12,"kg each",false,3],
-  ["Machine leg press","leg-press",40,5,8,10,12,"kg stack",false,3],
-  ["Cable Pallof press","pallof-press",5,2.5,8,10,12,"kg stack",true],
-  ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
-];
-const GYM_UPPER_ACCESSORY = [
-  ["Treadmill warm-up","5 min · 4.0 km/h · 0% incline","incline-warm-up"],
-  ["Incline dumbbell press","incline-press",5,1,8,10,12,"kg each",false,2],
-  ["Chest-supported dumbbell row","one-arm-db-row",7.5,2.5,8,10,12,"kg each",false,2],
-  ["Single-arm dumbbell hammer curl","hammer-curl",4,1,10,12,15,"kg each",true,3],
-  ["Cable overhead triceps extension","oh-triceps",5,2.5,10,12,15,"kg stack",false,3],
-  ["Dumbbell lateral raise","lateral-raise",3,1,10,12,15,"kg each",false,2],
-  ["Treadmill cool-down","10 min · 4.0 km/h · 0% incline","incline-cooldown"]
-];
-const WORKOUT = [
-  {day:"Mon",title:"Rest",type:"Rest day",gym:[]},
-  {day:"Tue",title:"Upper A",type:"Chest · back · shoulders · biceps",gym:GYM_UPPER_A},
-  {day:"Wed",title:"Lower A",type:"Squat · hamstrings · core",gym:GYM_LOWER_A},
-  {day:"Thu",title:"Upper B",type:"Chest · back · triceps",gym:GYM_UPPER_B},
-  {day:"Fri",title:"Lower B",type:"Deadlift · legs · core",gym:GYM_LOWER_B},
-  {day:"Sat",title:"Upper + arms",type:"Chest · back · shoulders · arms",gym:GYM_UPPER_ACCESSORY},
-  {day:"Sun",title:"Rest",type:"Rest day",gym:[]}
-];
-const FEB15 = new Date(2027, 1, 15);
-const TRAINING_START = new Date(2026, 11, 14);
-
-/* ---------- Tabs ---------- */
-document.querySelectorAll('.tabbar .tab').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    document.querySelectorAll('.tabbar .tab').forEach(b=>{
-      b.classList.remove('on');
-      b.setAttribute('aria-selected','false');
-    });
-    document.querySelectorAll('main section').forEach(s=>{
-      s.classList.remove('active');
-      s.setAttribute('aria-hidden','true');
-    });
-    btn.classList.add('on');
-    btn.setAttribute('aria-selected','true');
-    const panel = document.getElementById(btn.dataset.tab);
-    panel.classList.add('active');
-    panel.setAttribute('aria-hidden','false');
-    window.scrollTo(0, 0);
-  });
-});
-
-/* ---------- Day-by-day meals ---------- */
+function startOfDay(date=new Date()){
+  const d = new Date(date);
+  d.setHours(0,0,0,0);
+  return d;
+}
+function planEnd(){
+  const d = new Date(WEEK_STARTS[7]);
+  d.setDate(d.getDate()+6);
+  return d;
+}
+function calendarWeek(){
+  const today = startOfDay();
+  if(today < WEEK_STARTS[0]) return 1;
+  if(today > planEnd()) return 8;
+  const days = Math.round((today - WEEK_STARTS[0]) / 86400000);
+  return Math.min(8, Math.floor(days / 7) + 1);
+}
 function weekdayKey(date=new Date()){
   return DAYS[(date.getDay()+6)%7];
 }
-let activePlanDay = weekdayKey();
-let lastMealTrigger = null;
-
-function dateForWeekday(day){
-  const now = new Date();
-  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  monday.setDate(monday.getDate() - ((monday.getDay()+6)%7));
-  monday.setDate(monday.getDate() + DAYS.indexOf(day));
-  return monday;
+function dateForPlanDay(week, day){
+  const d = new Date(WEEK_STARTS[week-1]);
+  d.setDate(d.getDate() + DAYS.indexOf(day));
+  return d;
 }
+function planToday(){
+  const today = startOfDay();
+  if(today < WEEK_STARTS[0] || today > planEnd()) return null;
+  return {week: calendarWeek(), day: weekdayKey(today)};
+}
+function defaultPlanDay(){
+  const today = planToday();
+  if(today) return today.day;
+  return startOfDay() > planEnd() ? "Sun" : "Mon";
+}
+function fmtDate(date){
+  return date.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+}
+
+const RECIPES = {
+  muesliEggs:{
+    type:"Breakfast", name:"Muesli, milk and 2 eggs",
+    ing:["40 g muesli","200 ml toned milk","2 eggs"],
+    steps:[
+      "Boil the eggs 9–10 min, then peel.",
+      "Pour 200 ml toned milk over 40 g muesli.",
+      "Take creatine 3–5 g."
+    ]
+  },
+  paneerSandwich:{
+    type:"Breakfast", name:"Paneer sandwich",
+    ing:["100 g low-fat paneer","2 bread slices","Cucumber","1 tsp oil"],
+    steps:[
+      "Mash paneer with salt and pepper. Fill with cucumber.",
+      "Toast both sides in 1 tsp oil.",
+      "Take creatine 3–5 g."
+    ]
+  },
+  eggSandwich:{
+    type:"Breakfast", name:"Egg sandwich",
+    ing:["2 eggs + 2 whites","2 bread slices","Vegetables","1 tsp oil"],
+    steps:[
+      "Make an omelette with the vegetables in 1 tsp oil.",
+      "Toast it in the bread.",
+      "Take creatine 3–5 g."
+    ]
+  },
+  chickenRice:{
+    type:"Lunch", name:"Chicken rice bowl",
+    ing:["150 g chicken","50 g raw brown rice","150 g vegetables","100 g dahi"],
+    steps:[
+      "Cook the rice.",
+      "Pan-cook chicken with turmeric, salt and pepper until no pink remains. Sauté the vegetables.",
+      "Chaas: whisk 100 g dahi with 150 ml water, roasted jeera, and a pinch of salt."
+    ]
+  },
+  paneerDalRice:{
+    type:"Lunch", name:"Paneer, dal and rice",
+    ing:["100 g paneer","1 katori dal","40 g raw brown rice","Vegetables"],
+    steps:[
+      "Cook the rice and dal.",
+      "Sauté paneer and vegetables with cumin."
+    ]
+  },
+  chickenSandwich:{
+    type:"Lunch", name:"Chicken sandwich",
+    ing:["150 g chicken","2 bread slices","Cucumber","150 g dahi"],
+    steps:[
+      "Cook the chicken fully, then slice.",
+      "Toast in bread with cucumber.",
+      "Chaas: whisk 100 g dahi with 150 ml water, roasted jeera, and a pinch of salt."
+    ]
+  },
+  chanaEggRice:{
+    type:"Lunch", name:"Chana, egg and rice",
+    ing:["150 g boiled chana","2 eggs","50 g raw brown rice","100 g dahi"],
+    steps:[
+      "Boil the eggs. Cook the rice.",
+      "Warm chana with cumin and turmeric. Serve with rice.",
+      "Chaas: whisk 100 g dahi with 150 ml water, roasted jeera, and a pinch of salt."
+    ]
+  },
+  paneerBhurji:{
+    type:"Dinner", name:"Paneer bhurji and rice",
+    ing:["100 g paneer","Vegetables","30 g raw brown rice","100 g dahi","1 tsp oil"],
+    steps:[
+      "Cook the rice.",
+      "Sauté vegetables in 1 tsp oil, add crumbled paneer, cook 5 min.",
+      "Serve with dahi."
+    ]
+  },
+  eggBhurji:{
+    type:"Dinner", name:"Egg bhurji, dal and rice",
+    ing:["3 eggs","1 katori dal","30 g raw brown rice","Vegetables","1 tsp oil"],
+    steps:[
+      "Cook the rice. Warm the dal.",
+      "Sauté vegetables in 1 tsp oil, scramble in the eggs."
+    ]
+  },
+  chickenSoup:{
+    type:"Dinner", name:"Chicken vegetable soup",
+    ing:["150 g chicken","200 g vegetables","Ginger","Pepper"],
+    steps:[
+      "Simmer chicken, vegetables, ginger and pepper in 2 cups water for 20 min until chicken is cooked through."
+    ]
+  }
+};
+
+const DAY_META = {
+  Mon:{title:"Upper A: strength", breakfast:"muesliEggs", fruit:"papaya", lunch:"chickenRice", dinner:"paneerBhurji", electrolyte:true,
+    train:"Chest press, cable row 3 × 6–8 · shoulder press, lat pulldown 3 × 8–12 · curl, triceps pushdown 2 × 12 · farmer carry 3 × 30 m · incline walk 15 min"},
+  Tue:{title:"Intervals and abs", breakfast:"paneerSandwich", fruit:"apple", lunch:"chickenRice", dinner:"eggBhurji", electrolyte:false,
+    train:"Weeks 1–2: cycle 30 min steady. Week 3 on: 5 min easy, then hard and easy intervals, then easy riding; 8 rounds from week 6 · reverse crunch, dead bug, side plank"},
+  Wed:{title:"Lower A: strength", breakfast:"eggSandwich", fruit:"banana", lunch:"paneerDalRice", dinner:"chickenSoup", electrolyte:true,
+    train:"Goblet squat 3 × 8–10 · leg curl, glute bridge 3 × 10–12 · calf raise 2 × 15 · plank 3 × 20–40 sec · bird dog 3 × 8 a side · easy cycle 15 min"},
+  Thu:{title:"Stamina walk", breakfast:"muesliEggs", fruit:"guava", lunch:"chickenSandwich", dinner:"eggBhurji", electrolyte:false,
+    train:"Brisk walk or easy cycle, able to talk · 10 min hip, chest and upper-back mobility"},
+  Fri:{title:"Upper B: muscle", breakfast:"paneerSandwich", fruit:"papaya", lunch:"chanaEggRice", dinner:"paneerBhurji", electrolyte:true,
+    train:"Incline dumbbell press, lat pulldown 3 × 8–12 · chest-supported row 3 × 10 · lateral raise, triceps pushdown, hammer curl 2 × 12 · incline walk 15 min"},
+  Sat:{title:"Lower B: muscle", breakfast:"eggSandwich", fruit:"banana", lunch:"chickenRice", dinner:"eggBhurji", electrolyte:false,
+    train:"Leg press 3 × 10–12 · Romanian deadlift 3 × 8–10 · step-up 2 × 10 a side · Pallof press 3 × 10 a side · farmer carry 3 × 30 m · incline walk 15 min"},
+  Sun:{title:"Rest day", breakfast:"muesliEggs", fruit:"apple", lunch:"paneerDalRice", dinner:"chickenSoup", electrolyte:false,
+    train:"Full rest or a gentle 20–30 min walk"}
+};
+
+const P = {
+  warmup:["5 min · 4.0 km/h · 0%","5 min · 4.0 km/h · 0%","5 min · 4.0 km/h · 0%","5 min · 4.0 km/h · 0%","5 min · 4.0 km/h · 0%","5 min · 4.0 km/h · 0%","5 min · 4.0 km/h · 0%","5 min · 4.0 km/h · 0%"],
+  chest:["20 kg · 2 × 8","20 kg · 2 × 8","20 kg · 3 × 6","20 kg · 3 × 7","20 kg · 3 × 8","22.5 kg · 3 × 6","22.5 kg · 3 × 7","22.5 kg · 3 × 8"],
+  cableRow:["20 kg · 2 × 8","20 kg · 2 × 8","20 kg · 3 × 6","20 kg · 3 × 7","20 kg · 3 × 8","22.5 kg · 3 × 6","22.5 kg · 3 × 7","22.5 kg · 3 × 8"],
+  shoulder:["5 kg each · 2 × 8","5 kg each · 2 × 10","5 kg each · 3 × 10","5 kg each · 3 × 12","6 kg each · 3 × 8","6 kg each · 3 × 10","6 kg each · 3 × 12","7 kg each · 3 × 8"],
+  pulldown:["20 kg · 2 × 8","20 kg · 2 × 10","20 kg · 3 × 10","20 kg · 3 × 12","22.5 kg · 3 × 8","22.5 kg · 3 × 10","22.5 kg · 3 × 12","25 kg · 3 × 8"],
+  curl:["4 kg each · 2 × 10","4 kg each · 2 × 12","4 kg each · 2 × 12","4 kg each · 2 × 14","5 kg each · 2 × 10","5 kg each · 2 × 12","5 kg each · 2 × 14","6 kg each · 2 × 10"],
+  pushdown:["10 kg · 2 × 10","10 kg · 2 × 12","10 kg · 2 × 12","10 kg · 2 × 14","12.5 kg · 2 × 10","12.5 kg · 2 × 12","12.5 kg · 2 × 14","15 kg · 2 × 10"],
+  carry:["10 kg each hand · 2 × 30 m","10 kg each hand · 2 × 30 m","12.5 kg each hand · 3 × 30 m","12.5 kg each hand · 3 × 30 m","15 kg each hand · 3 × 30 m","15 kg each hand · 3 × 30 m","17.5 kg each hand · 3 × 30 m","17.5 kg each hand · 3 × 30 m"],
+  inclineWalk:["10 min · 4.0 km/h · 0%","12 min · 4.5 km/h · 0%","15 min · 4.5 km/h · 2%","15 min · 4.5 km/h · 3%","15 min · 4.8 km/h · 4%","15 min · 4.8 km/h · 5%","15 min · 5.0 km/h · 5%","15 min · 5.0 km/h · 6%"],
+  goblet:["10 kg · 2 × 8","10 kg · 2 × 8","10 kg · 3 × 8","10 kg · 3 × 9","10 kg · 3 × 10","12.5 kg · 3 × 8","12.5 kg · 3 × 9","12.5 kg · 3 × 10"],
+  legCurl:["15 kg · 2 × 10","15 kg · 2 × 10","15 kg · 3 × 10","15 kg · 3 × 11","15 kg · 3 × 12","17.5 kg · 3 × 10","17.5 kg · 3 × 11","17.5 kg · 3 × 12"],
+  bridge:["No weight · 2 × 10","No weight · 2 × 10","No weight · 3 × 10","No weight · 3 × 11","No weight · 3 × 12","5 kg plate · 3 × 10","5 kg plate · 3 × 11","5 kg plate · 3 × 12"],
+  calf:["5 kg each · 2 × 10","5 kg each · 2 × 12","5 kg each · 2 × 12","5 kg each · 2 × 14","7.5 kg each · 2 × 10","7.5 kg each · 2 × 12","7.5 kg each · 2 × 14","10 kg each · 2 × 10"],
+  plank:["2 × 20 s","2 × 25 s","3 × 25 s","3 × 30 s","3 × 30 s","3 × 35 s","3 × 40 s","3 × 40 s"],
+  birdDogLower:["2 × 8 a side","2 × 8 a side","3 × 8 a side","3 × 8 a side","3 × 10 a side","3 × 10 a side","3 × 12 a side","3 × 12 a side"],
+  easyCycle:["10 min · effort 3/10","10 min · effort 3/10","15 min · effort 4/10","15 min · effort 4/10","15 min · effort 4/10","15 min · effort 4/10","15 min · effort 4/10","15 min · effort 4/10"],
+  inclinePress:["5 kg each · 2 × 8","5 kg each · 2 × 10","5 kg each · 3 × 10","5 kg each · 3 × 12","6 kg each · 3 × 8","6 kg each · 3 × 10","6 kg each · 3 × 12","7 kg each · 3 × 8"],
+  csRow:["7.5 kg each · 2 × 8","7.5 kg each · 2 × 10","7.5 kg each · 3 × 10","7.5 kg each · 3 × 12","10 kg each · 3 × 8","10 kg each · 3 × 10","10 kg each · 3 × 12","12.5 kg each · 3 × 8"],
+  lateral:["3 kg each · 2 × 10","3 kg each · 2 × 12","3 kg each · 2 × 12","3 kg each · 2 × 14","4 kg each · 2 × 10","4 kg each · 2 × 12","4 kg each · 2 × 14","5 kg each · 2 × 10"],
+  hammer:["4 kg each · 2 × 10","4 kg each · 2 × 12","4 kg each · 2 × 12","4 kg each · 2 × 14","5 kg each · 2 × 10","5 kg each · 2 × 12","5 kg each · 2 × 14","6 kg each · 2 × 10"],
+  legPress:["40 kg · 2 × 10","40 kg · 2 × 10","40 kg · 3 × 10","40 kg · 3 × 11","40 kg · 3 × 12","45 kg · 3 × 10","45 kg · 3 × 11","45 kg · 3 × 12"],
+  rdl:["7.5 kg each · 2 × 8","7.5 kg each · 2 × 8","7.5 kg each · 3 × 8","7.5 kg each · 3 × 9","7.5 kg each · 3 × 10","10 kg each · 3 × 8","10 kg each · 3 × 9","10 kg each · 3 × 10"],
+  stepUp:["No weight · 2 × 8 a side","No weight · 2 × 8 a side","No weight · 2 × 10 a side","No weight · 2 × 10 a side","5 kg each hand · 2 × 8 a side","5 kg each hand · 2 × 10 a side","5 kg each hand · 2 × 10 a side","5 kg each hand · 2 × 12 a side"],
+  pallof:["5 kg · 2 × 8 a side","5 kg · 2 × 10 a side","5 kg · 3 × 10 a side","5 kg · 3 × 10 a side","5 kg · 3 × 10 a side","7.5 kg · 3 × 10 a side","7.5 kg · 3 × 12 a side","7.5 kg · 3 × 12 a side"],
+  tueCycle:["30 min · 5/10 steady","30 min · 5/10 steady","25 min · 5 min easy, 6 × (30 s at 8, 90 s at 3), 8 min easy","25 min · 5 min easy, 6 × (30 s at 8, 90 s at 3), 8 min easy","25 min · 5 min easy, 6 × (30 s at 8, 90 s at 3), 8 min easy","29 min · 5 min easy, 8 × (30 s at 8, 90 s at 3), 8 min easy","29 min · 5 min easy, 8 × (30 s at 8, 90 s at 3), 8 min easy","29 min · 5 min easy, 8 × (30 s at 8, 90 s at 3), 8 min easy"],
+  revCrunch:["2 × 10","2 × 10","3 × 10","3 × 10","3 × 12","3 × 12","3 × 15","3 × 15"],
+  deadBug:["2 × 8 a side","2 × 8 a side","3 × 8 a side","3 × 8 a side","3 × 10 a side","3 × 10 a side","3 × 12 a side","3 × 12 a side"],
+  sidePlank:["2 × 20 s a side","2 × 25 s a side","3 × 25 s a side","3 × 30 s a side","3 × 30 s a side","3 × 35 s a side","3 × 40 s a side","3 × 40 s a side"],
+  thuWalk:["30 min · 4.5 km/h flat","30 min · 4.8 km/h flat","35 min · 4.8 km/h flat","35 min · 5.0 km/h flat","40 min · 5.0 km/h flat","40 min · 5.0 km/h flat","45 min · 5.0 km/h flat","45 min · 5.2 km/h flat"]
+};
+
+const WORKOUT = {
+  Mon:{title:"Upper A", type:"Strength · chest, back, shoulders, arms", rows:[
+    ["Warm-up walk","warm-up-walk","warmup"],
+    ["Machine chest press","machine-chest-press","chest"],
+    ["Seated cable row","seated-cable-row","cableRow"],
+    ["DB shoulder press (each)","db-shoulder-press","shoulder"],
+    ["Lat pulldown","lat-pulldown","pulldown"],
+    ["DB curl (each)","db-curl","curl"],
+    ["Triceps pushdown","triceps-pushdown","pushdown"],
+    ["Farmer carry (each hand)","farmer-carry","carry"],
+    ["Incline walk","incline-walk","inclineWalk"]
+  ], rest:"Rest 2 min after machine chest press and seated cable row. Rest 60–90 s on the other lifts."},
+  Tue:{title:"Intervals and abs", type:"Cycle, then abs", rows:[
+    ["Tuesday cycle","tue-cycle","tueCycle"],
+    ["Reverse crunch","reverse-crunch","revCrunch"],
+    ["Dead bug","dead-bug","deadBug"],
+    ["Side plank","side-plank","sidePlank"]
+  ], rest:""},
+  Wed:{title:"Lower A", type:"Strength · squat, hamstrings, glutes, calves, core", rows:[
+    ["Warm-up walk","warm-up-walk","warmup"],
+    ["Goblet squat","goblet-squat","goblet"],
+    ["Seated leg curl","seated-leg-curl","legCurl"],
+    ["Glute bridge (plate)","glute-bridge","bridge"],
+    ["Standing calf raise (each)","standing-calf-raise","calf"],
+    ["Plank","plank","plank"],
+    ["Bird dog","bird-dog","birdDogLower"],
+    ["Easy cycle","easy-cycle","easyCycle"]
+  ], rest:"Rest 2 min after goblet squat and seated leg curl. Rest 60–90 s on the other lifts."},
+  Thu:{title:"Stamina walk", type:"Able to talk", rows:[
+    ["Thursday walk, flat","thu-walk","thuWalk"],
+    ["Hip, chest and upper-back mobility", null, null, "10 min"]
+  ], rest:""},
+  Fri:{title:"Upper B", type:"Muscle · incline press, back, shoulders, arms", rows:[
+    ["Warm-up walk","warm-up-walk","warmup"],
+    ["Incline DB press (each)","incline-db-press","inclinePress"],
+    ["Lat pulldown","lat-pulldown","pulldown"],
+    ["Chest-supported row (each)","chest-supported-row","csRow"],
+    ["DB lateral raise (each)","db-lateral-raise","lateral"],
+    ["Triceps pushdown","triceps-pushdown","pushdown"],
+    ["Hammer curl (each)","hammer-curl","hammer"],
+    ["Incline walk","incline-walk","inclineWalk"]
+  ], rest:"Rest 2 min after incline DB press and lat pulldown. Rest 60–90 s on the other lifts."},
+  Sat:{title:"Lower B", type:"Muscle · leg press, hinge, step-up, core, carry", rows:[
+    ["Warm-up walk","warm-up-walk","warmup"],
+    ["Leg press","leg-press","legPress"],
+    ["DB Romanian deadlift (each)","db-romanian-deadlift","rdl"],
+    ["Step-up (each hand, reps a side)","step-up","stepUp"],
+    ["Pallof press (reps a side)","pallof-press","pallof"],
+    ["Farmer carry (each hand)","farmer-carry","carry"],
+    ["Incline walk","incline-walk","inclineWalk"]
+  ], rest:"Rest 2 min after leg press and DB Romanian deadlift. Rest 60–90 s on the other lifts."},
+  Sun:{title:"Rest day", type:"Full rest or a gentle 20–30 min walk", rows:[], rest:""}
+};
+
+const LIFT_NOTE = "Rest 2 min on the first two lifts, 60–90 s on others. Go up only if every set had about 2 reps to spare; otherwise repeat last week. Stop for sharp pain, dizziness or chest pain.";
+const DAY_NOTE = "Water: 2 L daily, about 2.5 L on training days. Mild spice. No lying down after meals.";
+
+let planWeek = calendarWeek();
+let activePlanDay = defaultPlanDay();
+let activeWkDay = defaultPlanDay();
+let lastMealTrigger = null;
+let EXERCISES = {};
+
+function loadExercises(){
+  return fetch("./exercises.json",{cache:"no-cache"})
+    .then(r=>{ if(!r.ok) throw new Error("exercises.json"); return r.json(); })
+    .then(d=>{ EXERCISES = d || {}; })
+    .catch(()=>{ EXERCISES = {}; });
+}
+
+function rx(id){ return RECIPES[id]; }
+
+function trainSummary(day){
+  if(day === "Sun") return "Full rest or a gentle 20–30 min walk";
+  if(day === "Thu") return `${P.thuWalk[planWeek-1]} · 10 min hip, chest and upper-back mobility`;
+  if(day === "Tue") return `${P.tueCycle[planWeek-1]} · reverse crunch ${P.revCrunch[planWeek-1]} · dead bug ${P.deadBug[planWeek-1]} · side plank ${P.sidePlank[planWeek-1]}`;
+  return WORKOUT[day].rows.filter(row => row[1] && row[1] !== "warm-up-walk").map(row => row[0]).join(" · ");
+}
+
+const FRUIT = {papaya:"Papaya, 1 bowl", apple:"1 apple", banana:"1 banana", guava:"1 guava"};
+
+function dayItems(day){
+  const meta = DAY_META[day];
+  const kanji = planWeek >= 2 ? "From week 2: 30–50 ml kanji." : "";
+  const lunch = rx(meta.lunch);
+  return [
+    {when:"6:30", title:"Cold gel pack on eyes, 10 min", detail:"Wrap in a thin cloth. Eyes closed, head slightly raised."},
+    {when:"6:45", title: meta.electrolyte ? "500 ml water with electrolyte" : "500 ml water", detail: meta.electrolyte ? "Sip 15–20 min. No ACV. Mix as the label says." : "Sip 15–20 min. No ACV."},
+    {when:"7:30", id:meta.breakfast, extra:"Creatine 3–5 g."},
+    {when:"11:00", title: FRUIT[meta.fruit], detail:"By now: 1 L water."},
+    {when:"1:00", id:meta.lunch, extra: [lunch.ing.some(x=>/dahi/i.test(x)) ? "Chaas with lunch." : "", kanji].filter(Boolean).join(" ")},
+    {when:"5:00", title:"Horlicks protein shake", detail:"30 g powder in 200 ml toned milk. By now: 1.5 L water."},
+    {when:"6:00", train:true, title: meta.title, detail: trainSummary(day) + (day==="Sun" ? "" : " · Sip an extra 500 ml water.")},
+    {when:"8:00", id:meta.dinner, extra:"Finish your 2 L."},
+    {when:"9:00", title:"Isabgol 1 tsp", detail:"Stir into 250 ml water and drink at once."},
+    {when:"10:45", title:"Magnesium glycinate 220 mg, then bed", detail:"Lights out by 11:00."}
+  ];
+}
+
+function renderWeekSwitch(elId, onPick){
+  const el = document.getElementById(elId);
+  el.innerHTML = "";
+  for(let w=1; w<=8; w++){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role","tab");
+    b.textContent = "W"+w;
+    b.setAttribute("aria-label", "Week "+w+" · starts "+fmtDate(WEEK_STARTS[w-1]));
+    b.setAttribute("aria-selected", String(w===planWeek));
+    if(w===planWeek) b.classList.add("on");
+    b.addEventListener("click", ()=>{ planWeek = w; onPick(); });
+    el.appendChild(b);
+  }
+}
+
+function renderHeader(){
+  document.getElementById("weekLabel").textContent = String(planWeek);
+  document.getElementById("stepsLabel").textContent = STEPS[planWeek-1].toLocaleString("en-IN");
+  document.getElementById("waterLabel").textContent = TRAINING_DAYS[activePlanDay] ? "2.5 L" : "2 L";
+}
+
 function renderDaySwitch(){
-  const el=document.getElementById('daySwitch');
-  el.innerHTML='';
+  const el = document.getElementById("daySwitch");
+  el.innerHTML = "";
   DAYS.forEach(day=>{
-    const b=document.createElement('button');
-    b.type='button'; b.setAttribute('role','tab'); b.textContent=day;
-    b.setAttribute('aria-selected',String(day===activePlanDay));
-    if(day===activePlanDay) b.classList.add('on');
-    b.addEventListener('click',()=>{ activePlanDay=day; renderDaySwitch(); renderDayCard(); });
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role","tab");
+    const today = planToday();
+    const isToday = !!(today && today.week===planWeek && today.day===day);
+    b.textContent = day;
+    b.setAttribute("aria-selected", String(day===activePlanDay));
+    b.setAttribute("aria-label", isToday ? day+" · today" : day);
+    if(day===activePlanDay) b.classList.add("on");
+    if(isToday) b.classList.add("today");
+    b.addEventListener("click", ()=>{ activePlanDay = day; renderToday(); });
     el.appendChild(b);
   });
 }
-function renderDayCard(){
-  const card=document.getElementById('dayCard');
-  const ids=PLAN[activePlanDay]||[];
-  const total=ids.reduce((n,id)=>n+(RECIPES[id]?.protein||0),0);
-  const date=dateForWeekday(activePlanDay).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-  const meals=ids.map((id,i)=>{
-    const r=RECIPES[id];
-    return `<button type="button" class="meal" data-recipe="${id}" aria-haspopup="dialog">
-      <div><div class="when">${MEAL_TYPES[i]}</div><div class="name">${r.name}</div>
-      <div class="items">${r.ing.slice(0,4).join(', ')}</div><div class="hint">Tap for quick steps · ~${r.protein} g protein</div></div>
+
+function cardButton(item){
+  if(item.train){
+    return `<button type="button" class="task" data-train="1">
+      <div class="when">${item.when}</div>
+      <div class="name">${item.title}</div>
+      <div class="items">${item.detail}</div>
     </button>`;
-  }).join('');
-  card.innerHTML=`<h2>${activePlanDay===weekdayKey()?'Today · ':''}${activePlanDay} · ${date}</h2>
-    <p class="note">About ${total} g protein today · guide ~110 g. Estimates; check product labels.</p>${meals}
-    <p class="note"><b>Brown rice this week:</b> about 350 g raw for all rice meals. Cook in batches, cool promptly and refrigerate; freeze portions for later days. Cooked yield varies.</p>
-    <p class="note"><b>Fruit to buy this week:</b> 3 bananas, 2 apples, 1 small papaya. Use frozen vegetables in a few meals; onion and tomato for the rest.</p>`;
-  card.querySelectorAll('.meal').forEach(btn=>btn.addEventListener('click',()=>openRecipeDialog(btn.dataset.recipe,btn)));
+  }
+  if(item.id){
+    const r = rx(item.id);
+    const extra = item.extra ? " · "+item.extra : "";
+    return `<button type="button" class="meal" data-recipe="${item.id}" aria-haspopup="dialog">
+      <div class="when">${item.when}</div>
+      <div class="name">${r.name}</div>
+      <div class="items">${r.ing.join(" · ")}${extra}</div>
+    </button>`;
+  }
+  return `<div class="task">
+    <div class="when">${item.when}</div>
+    <div class="name">${item.title}</div>
+    <div class="items">${item.detail}</div>
+  </div>`;
 }
 
-/* ---------- Recipe dialog ---------- */
-const dialog = document.getElementById('recipeDialog');
-const dlgTitle = document.getElementById('dlgTitle');
-const dlgMeta = document.getElementById('dlgMeta');
-const dlgBody = document.getElementById('dlgBody');
-const dlgClose = document.getElementById('dlgClose');
+function renderDayCard(){
+  const card = document.getElementById("dayCard");
+  const meta = DAY_META[activePlanDay];
+  const date = dateForPlanDay(planWeek, activePlanDay);
+  const isToday = date.getTime() === startOfDay().getTime();
+  const items = dayItems(activePlanDay).map(cardButton).join("");
+  const startNote = startOfDay() < WEEK_STARTS[0] ? `<p class="note">Starts Monday 4 Jan.</p>` : "";
+  card.innerHTML = `<h2>${isToday?"Today · ":""}${WK_DAY_LABEL[activePlanDay]} · ${fmtDate(date)}</h2>
+    <p class="day-title">${meta.title}</p>
+    ${startNote}
+    ${items}
+    <p class="note">${DAY_NOTE}</p>`;
+  card.querySelectorAll("[data-recipe]").forEach(btn=>btn.addEventListener("click",()=>openRecipeDialog(btn.dataset.recipe, btn)));
+  const trainBtn = card.querySelector("[data-train]");
+  if(trainBtn){
+    trainBtn.addEventListener("click", ()=>{
+      activeWkDay = activePlanDay;
+      document.querySelector('.tabbar .tab[data-tab="workout"]').click();
+    });
+  }
+}
+
+function renderToday(){
+  renderWeekSwitch("todayWeekSwitch", ()=>{ renderHeader(); renderToday(); renderWorkout(); });
+  renderDaySwitch();
+  renderDayCard();
+  renderHeader();
+}
+
+const dialog = document.getElementById("recipeDialog");
+const dlgTitle = document.getElementById("dlgTitle");
+const dlgMeta = document.getElementById("dlgMeta");
+const dlgBody = document.getElementById("dlgBody");
+const dlgClose = document.getElementById("dlgClose");
 
 function openRecipeDialog(id, trigger){
   const r = RECIPES[id];
   if(!r) return;
   lastMealTrigger = trigger || document.activeElement;
   dlgTitle.textContent = r.name;
-  dlgMeta.textContent = `${r.type} · 1 serving · about ${r.protein} g protein`;
+  dlgMeta.textContent = r.type;
   dlgBody.innerHTML = `
-    <h3>Ingredients (1 serving)</h3>
-    <ul class="plain">${r.ing.map(i=>`<li>${i}</li>`).join('')}</ul>
-    <h3>Steps</h3>
-    <ol class="steps">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <h3>Ingredients</h3>
+    <ul class="plain">${r.ing.map(i=>`<li>${i}</li>`).join("")}</ul>
+    <h3>Cook</h3>
+    <ol class="steps">${r.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
   `;
-  if(typeof dialog.showModal === 'function') dialog.showModal();
-  else dialog.setAttribute('open','');
+  if(typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open","");
   dlgClose.focus();
 }
-
 function closeRecipeDialog(){
   if(dialog.open) dialog.close();
 }
-
-dlgClose.addEventListener('click', closeRecipeDialog);
-dialog.addEventListener('click', closeRecipeDialog);
-dialog.querySelector('.dlg-inner').addEventListener('click', (e)=> e.stopPropagation());
-dialog.addEventListener('cancel', (e)=>{
-  e.preventDefault();
-  closeRecipeDialog();
-});
-dialog.addEventListener('close', ()=>{
-  if(lastMealTrigger && typeof lastMealTrigger.focus === 'function'){
-    lastMealTrigger.focus();
-  }
+dlgClose.addEventListener("click", closeRecipeDialog);
+dialog.addEventListener("click", closeRecipeDialog);
+dialog.querySelector(".dlg-inner").addEventListener("click", e=>e.stopPropagation());
+dialog.addEventListener("cancel", e=>{ e.preventDefault(); closeRecipeDialog(); });
+dialog.addEventListener("close", ()=>{
+  if(lastMealTrigger && typeof lastMealTrigger.focus === "function") lastMealTrigger.focus();
   lastMealTrigger = null;
 });
-
-/* Focus trap for browsers with incomplete dialog support */
-dialog.addEventListener('keydown', (e)=>{
-  if(e.key !== 'Tab' || !dialog.open) return;
+dialog.addEventListener("keydown", e=>{
+  if(e.key !== "Tab" || !dialog.open) return;
   const focusables = dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
   const list = [...focusables].filter(el => !el.disabled && el.offsetParent !== null);
   if(!list.length) return;
-  const first = list[0];
-  const last = list[list.length-1];
+  const first = list[0], last = list[list.length-1];
   if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
   else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
 });
 
-/* ---------- Daily gym plan + saved load progression ---------- */
-const WK_DAY_LABEL={Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday",Sun:"Sunday"};
-const VID_ICON=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.5 6.8v10.4L17.2 12 8.5 6.8z"/></svg>`;
-function defaultWkDay(){return weekdayKey();}
-let activeWkDay=defaultWkDay();
-let EXERCISES={};
-function loadExercises(){return fetch('./exercises.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('exercises.json');return r.json();}).then(d=>EXERCISES=d||{}).catch(()=>EXERCISES={});}
-function progressionWeek(){
-  const today=new Date();today.setHours(0,0,0,0);
-  const weeks=Math.floor((today-TRAINING_START)/(7*86400000))+1;
-  return Math.max(1,Math.min(9,weeks));
+const VID_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.5 6.8v10.4L17.2 12 8.5 6.8z"/></svg>`;
+
+function prescriptionFor(row){
+  if(row[3]) return row[3];
+  const table = P[row[2]];
+  return table ? table[planWeek-1] : "";
 }
-function exRow(e){
-  const [name]=e;
-  const isLift=typeof e[2]==='number';
-  const id=isLift?e[1]:e[2];
-  const meta=id?EXERCISES[id]:null;
-  const url=meta?.moveKitUrl||meta?.youtubeUrl||'';
-  const source=meta?.moveKitUrl?'MoveKit':'YouTube';
-  let prescription=e[1];
-  if(isLift){
-    const [, , baseKg, stepKg, reps1, reps2, reps3, unit, perSide, sets=2]=e;
-    const week=progressionWeek();
-    const block=Math.floor((week-1)/2);
-    const reps=week%2===1?reps1:reps2;
-    const load=Number((baseKg+stepKg*block).toFixed(1));
-    const loadText=unit==='bodyweight / plate'?(block===0?'bodyweight':`${load} kg plate`):unit==='bodyweight'?'bodyweight':`${load} ${unit}`;
-    const weekSets=week<=2?2:week<=4?Math.min(sets,3):sets;
-    prescription=`${weekSets} × ${reps} reps${perSide?'/side':''} · ${loadText}`;
-  }
-  const link=url?`<a class="ex-vid" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} demo on ${source}" title="Open ${source} demo">${VID_ICON}<span class="ex-vid-label">Video</span></a>`:`<span class="ex-lead-gap" aria-hidden="true"></span>`;
-  return `<div class="ex"><span class="ex-lead">${link}</span><span class="ex-body"><span class="ex-name">${name}</span>${isLift?`<span class="ex-prescription">${prescription}</span>`:''}</span></div>`;
+
+function exRow(row){
+  const name = row[0];
+  const id = row[1];
+  const meta = id ? EXERCISES[id] : null;
+  const url = meta?.moveKitUrl || meta?.youtubeUrl || "";
+  const source = meta?.moveKitUrl ? "MoveKit" : "YouTube";
+  const prescription = prescriptionFor(row);
+  const link = url
+    ? `<a class="ex-vid" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} demo on ${source}" title="Open ${source} demo">${VID_ICON}<span class="ex-vid-label">Video</span></a>`
+    : `<span class="ex-lead-gap" aria-hidden="true"></span>`;
+  return `<div class="ex"><span class="ex-lead">${link}</span><span class="ex-body"><span class="ex-name">${name}</span><span class="ex-prescription">${prescription}</span></span></div>`;
 }
+
 function renderWkDaySwitch(){
-  const el=document.getElementById('wkDaySwitch');el.innerHTML='';
-  WORKOUT.forEach(w=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=w.day;b.setAttribute('aria-selected',String(w.day===activeWkDay));if(w.day===activeWkDay)b.classList.add('on');b.addEventListener('click',()=>{activeWkDay=w.day;renderWorkout();});el.appendChild(b);});
-}
-function renderWorkout(){
-  renderWkDaySwitch();
-  const w=WORKOUT.find(x=>x.day===activeWkDay)||WORKOUT[0];
-  document.getElementById('wkDayTitle').textContent=`${WK_DAY_LABEL[w.day]} · Week ${progressionWeek()} · ${w.title}`;
-  document.getElementById('wkDayType').textContent=w.type;
-  const details=document.getElementById('wkDetails');
-  if(!w.gym.length){details.innerHTML='';return;}
-  const instruction='Treadmill: 4 km/h, 0% incline. Lift increases are scheduled every other week; use the listed load if every rep is controlled. If not, repeat the previous load. Rest 2–3 min on compound lifts, 90 sec on accessories. For bench and squat, set rack safeties before lifting.';
-  details.innerHTML=`<div class="ex-list">${w.gym.map(exRow).join('')}</div><p class="note">${instruction}</p>`;
-}
-
-/* ---------- Countdown ---------- */
-function renderDaysLeft(){const n=Math.max(0,Math.ceil((FEB15-new Date())/86400000));document.getElementById('daysLeft').textContent=n;}
-
-
-
-/* ---------- Service worker ---------- */
-if('serviceWorker' in navigator){
-  window.addEventListener('load', ()=>{
-    navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+  const el = document.getElementById("wkDaySwitch");
+  el.innerHTML = "";
+  DAYS.forEach(day=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role","tab");
+    const today = planToday();
+    const isToday = !!(today && today.week===planWeek && today.day===day);
+    b.textContent = day;
+    b.setAttribute("aria-selected", String(day===activeWkDay));
+    b.setAttribute("aria-label", isToday ? day+" · today" : day);
+    if(day===activeWkDay) b.classList.add("on");
+    if(isToday) b.classList.add("today");
+    b.addEventListener("click", ()=>{ activeWkDay = day; renderWorkout(); });
+    el.appendChild(b);
   });
 }
 
-/* ---------- Init ---------- */
-renderDaySwitch();
-renderDayCard();
+function renderWorkout(){
+  renderWeekSwitch("wkWeekSwitch", ()=>{ renderHeader(); renderToday(); renderWorkout(); });
+  renderWkDaySwitch();
+  const w = WORKOUT[activeWkDay];
+  const date = dateForPlanDay(planWeek, activeWkDay);
+  const isToday = date.getTime() === startOfDay().getTime();
+  document.getElementById("wkDayTitle").textContent = `${isToday?"Today · ":""}${WK_DAY_LABEL[activeWkDay]} · Week ${planWeek} · ${w.title}`;
+  document.getElementById("wkDayType").textContent = `${fmtDate(date)} · ${w.type}`;
+  const details = document.getElementById("wkDetails");
+  const rows = w.rows.length ? `<div class="ex-list">${w.rows.map(exRow).join("")}</div>` : "";
+  const liftNote = ["Mon","Wed","Fri","Sat"].includes(activeWkDay) ? `<p class="note">${LIFT_NOTE}</p>` : "";
+  details.innerHTML = `${rows}${liftNote}`;
+}
+
+document.querySelectorAll(".tabbar .tab").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".tabbar .tab").forEach(b=>{
+      b.classList.remove("on");
+      b.setAttribute("aria-selected","false");
+    });
+    document.querySelectorAll("main section").forEach(s=>{
+      s.classList.remove("active");
+      s.setAttribute("aria-hidden","true");
+    });
+    btn.classList.add("on");
+    btn.setAttribute("aria-selected","true");
+    const panel = document.getElementById(btn.dataset.tab);
+    panel.classList.add("active");
+    panel.setAttribute("aria-hidden","false");
+    window.scrollTo(0, 0);
+    if(btn.dataset.tab === "workout") renderWorkout();
+    if(btn.dataset.tab === "today") renderToday();
+  });
+});
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+  });
+}
+
+renderToday();
 loadExercises().then(renderWorkout);
-renderDaysLeft();
-document.querySelectorAll('main section').forEach(s=>s.setAttribute('aria-hidden',s.classList.contains('active')?'false':'true'));
+document.querySelectorAll("main section").forEach(s=>s.setAttribute("aria-hidden", s.classList.contains("active")?"false":"true"));
 </script>
 </body>
 </html>

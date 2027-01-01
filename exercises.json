@@ -1,266 +1,118 @@
 {
-  "incline-warm-up": {
-    "name": "Warm-up \u2014 5 min \u00b7 incline 3% \u00b7 4.5 km/h",
-    "youtubeId": "",
-    "skipVideo": true
+  "warm-up-walk": {
+    "name": "Warm-up walk",
+    "moveKitUrl": "https://movekit.com/exercises/incline-treadmill-walk"
   },
-  "incline-main": {
-    "name": "Fat-burn \u2014 20 min \u00b7 incline 12% \u00b7 4.8 km/h",
-    "youtubeId": "",
-    "skipVideo": true
+  "incline-walk": {
+    "name": "Incline walk",
+    "moveKitUrl": "https://movekit.com/exercises/incline-treadmill-walk"
   },
-  "incline-cooldown": {
-    "name": "Cool-down \u2014 5 min \u00b7 incline 2% \u00b7 4.0 km/h",
-    "youtubeId": "",
-    "skipVideo": true
-  },
-  "gym-rest-note": {
-    "name": "No strength session scheduled today",
-    "youtubeId": "",
-    "skipVideo": true
-  },
-  "easy-cooldown": {
-    "name": "Easy cool-down walk (flat or incline 3%) \u2014 optional",
-    "youtubeId": "",
-    "skipVideo": true
-  },
-  "db-romanian-dl": {
-    "name": "DB Romanian deadlift (soft knees; stop if lumbar pain)",
-    "youtubeUrl": "https://www.youtube.com/watch?v=V8Hdl1FiNt4"
-  },
-  "dead-bug": {
-    "name": "Dead bug",
-    "moveKitUrl": "https://movekit.com/exercises/dead-bug"
-  },
-  "bird-dog": {
-    "name": "Bird dog",
-    "youtubeId": ""
-  },
-  "glute-bridge": {
-    "name": "Glute bridge",
-    "moveKitUrl": "https://movekit.com/exercises/glute-bridge"
-  },
-  "bicycle-crunch": {
-    "name": "Bicycle crunch (stop if lumbar pain)",
-    "youtubeId": ""
-  },
-  "side-plank": {
-    "name": "Side plank (knees OK)",
-    "youtubeId": ""
-  },
-  "dead-hang": {
-    "name": "Dead hang on pull-up bar",
-    "youtubeId": ""
-  },
-  "inverted-row": {
-    "name": "Inverted row (lying pull under bar/table; knees bent OK)",
-    "youtubeId": ""
-  },
-  "scapular-pull": {
-    "name": "Scapular pull (hang, shrug shoulders down \u2014 arms stay straight)",
-    "youtubeId": ""
-  },
-  "band-pull-apart": {
-    "name": "Resistance band pull-apart (light; arms straight)",
-    "youtubeId": ""
-  },
-  "band-face-pull": {
-    "name": "Resistance band face-pull (anchor at face height)",
-    "youtubeId": ""
-  },
-  "band-pallof": {
-    "name": "Resistance band Pallof press (stand sideways to anchor)",
-    "youtubeId": ""
-  },
-  "band-row": {
-    "name": "Band seated or standing row",
-    "youtubeId": "",
-    "animationType": "row"
-  },
-  "band-chest-press": {
-    "name": "Band chest press or push-up",
-    "youtubeId": ""
-  },
-  "band-glute-bridge": {
-    "name": "Band glute bridge (loop above knees)",
-    "youtubeId": ""
-  },
-  "band-assisted-pull-up": {
-    "name": "Band-assisted pull-up (loop on bar, foot/knee in)",
-    "youtubeId": ""
-  },
-  "skip-rope": {
-    "name": "Skip rope (or incline walk if back/reflux flares)",
-    "youtubeId": ""
-  },
-  "band-squat": {
-    "name": "Band squat (band under feet, handles at shoulders)",
-    "youtubeId": "",
-    "animationType": "squat"
-  },
-  "push-up-or-band-chest": {
-    "name": "Push-up or band chest press (knees OK)",
-    "youtubeId": "",
-    "animationType": "pushup"
-  },
-  "inverted-row-short": {
-    "name": "Inverted row (under bar/table)",
-    "youtubeId": ""
-  },
-  "band-hip-thrust": {
-    "name": "Band hip thrust / glute bridge",
-    "youtubeId": ""
-  },
-  "band-overhead-press": {
-    "name": "Band overhead press",
-    "youtubeId": ""
-  },
-  "band-triceps-pushdown": {
-    "name": "Band triceps pushdown (anchor high)",
-    "youtubeId": ""
-  },
-  "band-biceps-curl": {
-    "name": "Band biceps curl",
-    "youtubeId": ""
-  },
-  "band-romanian-hinge": {
-    "name": "Band Romanian hinge (soft knees; stop if lumbar pain)",
-    "youtubeId": ""
-  },
-  "band-split-squat": {
-    "name": "Band split squat or reverse lunge",
-    "youtubeId": ""
-  },
-  "band-assisted-or-row": {
-    "name": "Band-assisted pull-up or inverted row + scapular pulls",
-    "youtubeId": ""
-  },
-  "band-face-pull-home": {
-    "name": "Band face-pull",
-    "youtubeId": ""
-  },
-  "band-lateral-raise": {
-    "name": "Band lateral raise",
-    "youtubeId": ""
-  },
-  "band-oh-triceps": {
-    "name": "Band overhead triceps extension",
-    "youtubeId": ""
-  },
-  "band-hammer-curl": {
-    "name": "Band hammer curl",
-    "youtubeId": ""
-  },
-  "calf-raise-home": {
-    "name": "Calf raise (bodyweight or band)",
-    "youtubeId": ""
-  },
-  "leg-press": {
-    "name": "Leg press (feet mid; stop short of back pain)",
-    "moveKitUrl": "https://movekit.com/exercises/machine-leg-press"
-  },
-  "barbell-squat": {
-    "name": "Barbell back squat",
-    "youtubeUrl": "https://www.youtube.com/watch?v=LmFitmO_ANw"
-  },
-  "chest-press": {
-    "name": "Machine chest press or DB bench",
-    "moveKitUrl": "https://movekit.com/exercises/dumbbell-bench-press"
-  },
-  "barbell-bench": {
-    "name": "Barbell bench press",
-    "youtubeUrl": "https://www.youtube.com/watch?v=ev53hZTS8bs"
-  },
-  "lat-pulldown-wide": {
-    "name": "Lat pulldown (wide, to upper chest)",
-    "moveKitUrl": "https://movekit.com/exercises/lat-pulldown"
+  "machine-chest-press": {
+    "name": "Machine chest press",
+    "moveKitUrl": "https://movekit.com/exercises/machine-chest-press"
   },
   "seated-cable-row": {
     "name": "Seated cable row",
     "moveKitUrl": "https://movekit.com/exercises/machine-seated-cable-row"
   },
-  "hip-thrust": {
-    "name": "Hip thrust (bar or machine)",
-    "youtubeId": ""
-  },
-  "barbell-rdl": {
-    "name": "Barbell Romanian deadlift",
-    "youtubeUrl": "https://www.youtube.com/watch?v=1srqEAPcUCc"
-  },
-  "shoulder-press": {
-    "name": "Standing dumbbell overhead press",
+  "db-shoulder-press": {
+    "name": "DB shoulder press (each)",
     "moveKitUrl": "https://movekit.com/exercises/standing-dumbbell-overhead-press"
   },
-  "cable-triceps-pushdown": {
-    "name": "Cable triceps pushdown",
-    "youtubeId": ""
+  "lat-pulldown": {
+    "name": "Lat pulldown",
+    "moveKitUrl": "https://movekit.com/exercises/lat-pulldown"
   },
-  "biceps-curl": {
-    "name": "Dumbbell curl",
+  "db-curl": {
+    "name": "DB curl (each)",
     "moveKitUrl": "https://movekit.com/exercises/dumbbell-curl"
+  },
+  "triceps-pushdown": {
+    "name": "Triceps pushdown",
+    "moveKitUrl": "https://movekit.com/exercises/cable-rope-pushdown"
+  },
+  "farmer-carry": {
+    "name": "Farmer carry (each hand)",
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-farmer-carry"
+  },
+  "goblet-squat": {
+    "name": "Goblet squat",
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-goblet-squat"
+  },
+  "seated-leg-curl": {
+    "name": "Seated leg curl",
+    "moveKitUrl": "https://movekit.com/exercises/seated-leg-curl"
+  },
+  "glute-bridge": {
+    "name": "Glute bridge (plate)",
+    "moveKitUrl": "https://movekit.com/exercises/glute-bridge"
+  },
+  "standing-calf-raise": {
+    "name": "Standing calf raise (each)",
+    "moveKitUrl": "https://movekit.com/exercises/kettlebell-calf-raise"
+  },
+  "plank": {
+    "name": "Plank",
+    "moveKitUrl": "https://movekit.com/exercises/front-plank"
+  },
+  "bird-dog": {
+    "name": "Bird dog",
+    "moveKitUrl": "https://movekit.com/exercises/bird-dog"
+  },
+  "easy-cycle": {
+    "name": "Easy cycle",
+    "moveKitUrl": "https://movekit.com/exercises/steady-state-ride"
+  },
+  "incline-db-press": {
+    "name": "Incline DB press (each)",
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-incline-bench-press"
+  },
+  "chest-supported-row": {
+    "name": "Chest-supported row (each)",
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-incline-row"
+  },
+  "db-lateral-raise": {
+    "name": "DB lateral raise (each)",
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-lateral-raise"
+  },
+  "hammer-curl": {
+    "name": "Hammer curl (each)",
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-standing-single-arm-hammer-curl"
+  },
+  "leg-press": {
+    "name": "Leg press",
+    "moveKitUrl": "https://movekit.com/exercises/machine-leg-press"
+  },
+  "db-romanian-deadlift": {
+    "name": "DB Romanian deadlift (each)",
+    "youtubeUrl": "https://www.youtube.com/watch?v=V8Hdl1FiNt4"
+  },
+  "step-up": {
+    "name": "Step-up",
+    "moveKitUrl": "https://movekit.com/exercises/dumbbell-step-up-low"
   },
   "pallof-press": {
     "name": "Pallof press",
     "moveKitUrl": "https://movekit.com/exercises/pallof-press"
   },
-  "smith-inverted-row": {
-    "name": "Optional: inverted row on smith (low bar) if home row skipped",
-    "youtubeId": ""
+  "tue-cycle": {
+    "name": "Tuesday cycle",
+    "moveKitUrl": "https://movekit.com/exercises/cycling-intervals"
   },
-  "seated-leg-curl": {
-    "name": "Lying leg curl",
-    "moveKitUrl": "https://movekit.com/exercises/seated-leg-curl"
+  "reverse-crunch": {
+    "name": "Reverse crunch",
+    "moveKitUrl": "https://movekit.com/exercises/reverse-crunch"
   },
-  "goblet-squat": {
-    "name": "Kettlebell goblet squat",
-    "moveKitUrl": "https://movekit.com/exercises/dumbbell-goblet-squat"
+  "dead-bug": {
+    "name": "Dead bug",
+    "moveKitUrl": "https://movekit.com/exercises/dead-bug"
   },
-  "lat-pulldown-close": {
-    "name": "Lat pulldown (close / neutral grip)",
-    "youtubeId": ""
+  "side-plank": {
+    "name": "Side plank",
+    "moveKitUrl": "https://movekit.com/exercises/elbow-side-plank"
   },
-  "one-arm-db-row": {
-    "name": "Chest-supported dumbbell row",
-    "moveKitUrl": "https://movekit.com/exercises/dumbbell-incline-row"
-  },
-  "incline-press": {
-    "name": "Incline dumbbell press",
-    "youtubeUrl": "https://www.youtube.com/watch?v=OC7Qs_SAO2E"
-  },
-  "cable-face-pull": {
-    "name": "Cable face pull",
-    "youtubeId": ""
-  },
-  "lateral-raise": {
-    "name": "Lateral raise",
-    "moveKitUrl": "https://movekit.com/exercises/dumbbell-lateral-raise"
-  },
-  "oh-triceps": {
-    "name": "Overhead cable / DB triceps extension",
-    "moveKitUrl": "https://movekit.com/exercises/cable-overhead-straight-bar-extensions"
-  },
-  "hammer-curl": {
-    "name": "Single-arm dumbbell hammer curl",
-    "moveKitUrl": "https://movekit.com/exercises/dumbbell-standing-single-arm-hammer-curl"
-  },
-  "standing-calf-raise": {
-    "name": "Standing calf raise",
-    "moveKitUrl": "https://movekit.com/exercises/standing-calf-raise-machine"
-  },
-  "triceps-pushdown": {
-    "moveKitUrl": "https://movekit.com/exercises/cable-rope-pushdown",
-    "name": "Cable rope pushdown"
-  },
-  "hip-flexor-rock": {
-    "name": "Half-kneeling hip flexor rock",
-    "moveKitUrl": "https://movekit.com/exercises/half-kneeling-hip-flexor-rock"
-  },
-  "wall-chest-stretch": {
-    "name": "Standing wall chest opener",
-    "moveKitUrl": "https://movekit.com/exercises/standing-wall-shoulder-opening-stretch"
-  },
-  "open-book-rotation": {
-    "name": "Open book rotation",
-    "moveKitUrl": "https://movekit.com/exercises/open-book-rotation"
+  "thu-walk": {
+    "name": "Thursday stamina walk",
+    "moveKitUrl": "https://movekit.com/exercises/incline-treadmill-walk"
   }
 }
