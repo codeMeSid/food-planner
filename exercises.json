@@ -112,7 +112,18 @@
     "moveKitUrl": "https://movekit.com/exercises/elbow-side-plank"
   },
   "thu-walk": {
-    "name": "Thursday stamina walk",
-    "moveKitUrl": "https://movekit.com/exercises/incline-treadmill-walk"
+    "name": "Thursday stamina walk"
+  },
+  "hip-flexor-mobility": {
+    "name": "Half-kneeling hip flexor rock",
+    "moveKitUrl": "https://movekit.com/exercises/half-kneeling-hip-flexor-rock"
+  },
+  "doorway-chest-stretch": {
+    "name": "Doorway chest stretch",
+    "moveKitUrl": "https://movekit.com/exercises/doorway-chest-stretch"
+  },
+  "open-book-rotation": {
+    "name": "Open-book upper-back rotation",
+    "moveKitUrl": "https://movekit.com/exercises/open-book-rotation"
   }
 }

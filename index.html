@@ -581,8 +581,7 @@ const RECIPES = {
     ing:["40 g muesli","200 ml toned milk","2 eggs"],
     steps:[
       "Boil the eggs 9–10 min, then peel.",
-      "Pour 200 ml toned milk over 40 g muesli.",
-      "Take creatine 3–5 g."
+      "Pour 200 ml toned milk over 40 g muesli."
     ]
   },
   paneerSandwich:{
@@ -590,8 +589,7 @@ const RECIPES = {
     ing:["100 g low-fat paneer","2 bread slices","Cucumber","1 tsp oil"],
     steps:[
       "Mash paneer with salt and pepper. Fill with cucumber.",
-      "Toast both sides in 1 tsp oil.",
-      "Take creatine 3–5 g."
+      "Toast both sides in 1 tsp oil."
     ]
   },
   eggSandwich:{
@@ -599,17 +597,18 @@ const RECIPES = {
     ing:["2 eggs + 2 whites","2 bread slices","Vegetables","1 tsp oil"],
     steps:[
       "Make an omelette with the vegetables in 1 tsp oil.",
-      "Toast it in the bread.",
-      "Take creatine 3–5 g."
+      "Toast it in the bread."
     ]
   },
   chickenRice:{
     type:"Lunch", name:"Chicken rice bowl",
-    ing:["150 g chicken","50 g raw brown rice","150 g vegetables","100 g dahi"],
+    ing:["150 g chicken","Turmeric, salt, pepper","50 g raw brown rice","150 g vegetables","100 g dahi"],
     steps:[
-      "Cook the rice.",
-      "Pan-cook chicken with turmeric, salt and pepper until no pink remains. Sauté the vegetables.",
-      "Chaas: whisk 100 g dahi with 150 ml water, roasted jeera, and a pinch of salt."
+      "No marinade. Seasoning only: turmeric, salt, and pepper.",
+      "Cook 50 g raw brown rice.",
+      "Cut 150 g chicken into bite-size pieces. Pan-cook on medium heat with turmeric, salt, and pepper until no pink remains in the centre. Add a few drops of oil only if the pan sticks.",
+      "Sauté 150 g vegetables.",
+      "Chaas: whisk 100 g dahi with 150 ml water, roasted jeera, and a pinch of salt. The dahi is for chaas, not for marinating the chicken."
     ]
   },
   paneerDalRice:{
@@ -622,11 +621,12 @@ const RECIPES = {
   },
   chickenSandwich:{
     type:"Lunch", name:"Chicken sandwich",
-    ing:["150 g chicken","2 bread slices","Cucumber","150 g dahi"],
+    ing:["150 g chicken","Salt and pepper","2 bread slices","Cucumber","150 g dahi"],
     steps:[
-      "Cook the chicken fully, then slice.",
-      "Toast in bread with cucumber.",
-      "Chaas: whisk 100 g dahi with 150 ml water, roasted jeera, and a pinch of salt."
+      "No marinade. Cook the chicken fully, then slice.",
+      "Season 150 g chicken with salt and pepper. Pan-cook on medium heat until no pink remains. Rest 2 min, then slice.",
+      "Toast the slices in 2 bread slices with cucumber.",
+      "Chaas: whisk 100 g dahi with 150 ml water, roasted jeera, and a pinch of salt. The 150 g dahi is for chaas, not a marinade."
     ]
   },
   chanaEggRice:{
@@ -657,9 +657,11 @@ const RECIPES = {
   },
   chickenSoup:{
     type:"Dinner", name:"Chicken vegetable soup",
-    ing:["150 g chicken","200 g vegetables","Ginger","Pepper"],
+    ing:["150 g chicken","200 g vegetables","Ginger","Pepper","Salt"],
     steps:[
-      "Simmer chicken, vegetables, ginger and pepper in 2 cups water for 20 min until chicken is cooked through."
+      "No marinade and no pan-fry. This chicken is simmered in water.",
+      "Put 150 g chicken, 200 g vegetables, ginger, pepper, and a pinch of salt in a pot with 2 cups water.",
+      "Simmer 20 min until the chicken is cooked through and no pink remains."
     ]
   }
 };
@@ -672,7 +674,7 @@ const DAY_META = {
   Wed:{title:"Lower A: strength", breakfast:"eggSandwich", fruit:"banana", lunch:"paneerDalRice", dinner:"chickenSoup", electrolyte:true,
     train:"Goblet squat 3 × 8–10 · leg curl, glute bridge 3 × 10–12 · calf raise 2 × 15 · plank 3 × 20–40 sec · bird dog 3 × 8 a side · easy cycle 15 min"},
   Thu:{title:"Stamina walk", breakfast:"muesliEggs", fruit:"guava", lunch:"chickenSandwich", dinner:"eggBhurji", electrolyte:false,
-    train:"Brisk walk or easy cycle, able to talk · 10 min hip, chest and upper-back mobility"},
+    train:"Walk or easy cycle, able to talk, then 10 min hip, chest and upper-back mobility"},
   Fri:{title:"Upper B: muscle", breakfast:"paneerSandwich", fruit:"papaya", lunch:"chanaEggRice", dinner:"paneerBhurji", electrolyte:true,
     train:"Incline dumbbell press, lat pulldown 3 × 8–12 · chest-supported row 3 × 10 · lateral raise, triceps pushdown, hammer curl 2 × 12 · incline walk 15 min"},
   Sat:{title:"Lower B: muscle", breakfast:"eggSandwich", fruit:"banana", lunch:"chickenRice", dinner:"eggBhurji", electrolyte:false,
@@ -741,9 +743,11 @@ const WORKOUT = {
     ["Bird dog","bird-dog","birdDogLower"],
     ["Easy cycle","easy-cycle","easyCycle"]
   ], rest:"Rest 2 min after goblet squat and seated leg curl. Rest 60–90 s on the other lifts."},
-  Thu:{title:"Stamina walk", type:"Able to talk", rows:[
-    ["Thursday walk, flat","thu-walk","thuWalk"],
-    ["Hip, chest and upper-back mobility", null, null, "10 min"]
+  Thu:{title:"Stamina walk", type:"Part 1 cardio, then part 2 mobility. The 10 min is stretching, not more walking.", rows:[
+    ["Flat walk, or easy cycle","thu-walk","thuWalk", null, "Talk test: you can still speak in short sentences. Treadmill stays at 0% incline. Easy cycle for the same time is allowed."],
+    ["Hip mobility: half-kneeling hip flexor rock","hip-flexor-mobility", null, "3 min · both sides", "After the walk or cycle. Kneel, squeeze the rear glute, rock the hips forward. Switch sides."],
+    ["Chest mobility: doorway stretch","doorway-chest-stretch", null, "3 min", "Forearms on the door frame, step forward, hold. Do not bounce."],
+    ["Upper-back mobility: open-book rotation","open-book-rotation", null, "4 min · both sides", "Lie on your side, knees stacked, sweep the top arm open. Keep the knees together."]
   ], rest:""},
   Fri:{title:"Upper B", type:"Muscle · incline press, back, shoulders, arms", rows:[
     ["Warm-up walk","warm-up-walk","warmup"],
@@ -787,7 +791,7 @@ function rx(id){ return RECIPES[id]; }
 
 function trainSummary(day){
   if(day === "Sun") return "Full rest or a gentle 20–30 min walk";
-  if(day === "Thu") return `${P.thuWalk[planWeek-1]} · 10 min hip, chest and upper-back mobility`;
+  if(day === "Thu") return `Part 1: ${P.thuWalk[planWeek-1]}, or easy cycle, able to talk. Part 2: 10 min hip, chest and upper-back mobility after the walk. This 10 min is stretching, not more walking.`;
   if(day === "Tue") return `${P.tueCycle[planWeek-1]} · reverse crunch ${P.revCrunch[planWeek-1]} · dead bug ${P.deadBug[planWeek-1]} · side plank ${P.sidePlank[planWeek-1]}`;
   return WORKOUT[day].rows.filter(row => row[1] && row[1] !== "warm-up-walk").map(row => row[0]).join(" · ");
 }
@@ -801,7 +805,8 @@ function dayItems(day){
   return [
     {when:"6:30", title:"Cold gel pack on eyes, 10 min", detail:"Wrap in a thin cloth. Eyes closed, head slightly raised."},
     {when:"6:45", title: meta.electrolyte ? "500 ml water with electrolyte" : "500 ml water", detail: meta.electrolyte ? "Sip 15–20 min. No ACV. Mix as the label says." : "Sip 15–20 min. No ACV."},
-    {when:"7:30", id:meta.breakfast, extra:"Creatine 3–5 g."},
+    {when:"7:30", id:meta.breakfast},
+    {when:"7:35", title:"Creatine 3–5 g", detail:"Mix 3–5 g in water and drink with breakfast. This is a daily supplement, not part of cooking."},
     {when:"11:00", title: FRUIT[meta.fruit], detail:"By now: 1 L water."},
     {when:"1:00", id:meta.lunch, extra: [lunch.ing.some(x=>/dahi/i.test(x)) ? "Chaas with lunch." : "", kanji].filter(Boolean).join(" ")},
     {when:"5:00", title:"Horlicks protein shake", detail:"30 g powder in 200 ml toned milk. By now: 1.5 L water."},
@@ -964,10 +969,12 @@ function exRow(row){
   const url = meta?.moveKitUrl || meta?.youtubeUrl || "";
   const source = meta?.moveKitUrl ? "MoveKit" : "YouTube";
   const prescription = prescriptionFor(row);
+  const cue = row[4] || meta?.cue || "";
   const link = url
     ? `<a class="ex-vid" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} demo on ${source}" title="Open ${source} demo">${VID_ICON}<span class="ex-vid-label">Video</span></a>`
     : `<span class="ex-lead-gap" aria-hidden="true"></span>`;
-  return `<div class="ex"><span class="ex-lead">${link}</span><span class="ex-body"><span class="ex-name">${name}</span><span class="ex-prescription">${prescription}</span></span></div>`;
+  const cueHtml = cue ? `<span class="ex-cue">${cue}</span>` : "";
+  return `<div class="ex"><span class="ex-lead">${link}</span><span class="ex-body"><span class="ex-name">${name}</span><span class="ex-prescription">${prescription}</span>${cueHtml}</span></div>`;
 }
 
 function renderWkDaySwitch(){
@@ -1000,7 +1007,8 @@ function renderWorkout(){
   const details = document.getElementById("wkDetails");
   const rows = w.rows.length ? `<div class="ex-list">${w.rows.map(exRow).join("")}</div>` : "";
   const liftNote = ["Mon","Wed","Fri","Sat"].includes(activeWkDay) ? `<p class="note">${LIFT_NOTE}</p>` : "";
-  details.innerHTML = `${rows}${liftNote}`;
+  const thuNote = activeWkDay === "Thu" ? `<p class="note">Finish the walk or easy cycle first. Then do 10 min of mobility for hips, chest, and upper back. Walking 10 extra minutes does not replace this mobility block.</p>` : "";
+  details.innerHTML = `${rows}${liftNote}${thuNote}`;
 }
 
 document.querySelectorAll(".tabbar .tab").forEach(btn=>{
